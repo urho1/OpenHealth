@@ -15,6 +15,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+      - name: Fast debug-nyckel (så att uppdateringar kan installeras ovanpå)
+        run: mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
       - name: Bygg debug-APK
         run: ./gradlew assembleMainlineDebug --stacktrace
       - uses: actions/upload-artifact@v4

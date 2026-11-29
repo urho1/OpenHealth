@@ -13,3 +13,6 @@ AGPL-3.0, samma som Gadgetbridge. Se [LICENSE](LICENSE).
 
 ## Ladda ner
 Varje ändring byggs automatiskt under fliken **Actions** → senaste körningen → *OpenHealth-apk*.
+
+## Signering
+Testbyggena signeras med en fast debug-nyckel (`ci/debug.keystore`) så att nya versioner kan installeras ovanpå den gamla utan att data försvinner. Den nyckeln är offentlig och bara till för testbyggen. Riktiga releaser ska signeras med en privat nyckel.
