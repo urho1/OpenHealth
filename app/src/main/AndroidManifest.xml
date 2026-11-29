@@ -25,14 +25,18 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
 
-    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <!-- Void OpenHealth: removed; Android blocks it for sideloaded apps and nags every time -->
+    <uses-permission android:name="android.permission.READ_CALL_LOG" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" />
+    <!-- Void OpenHealth: removed; Android blocks it for sideloaded apps and nags every time -->
+    <uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- Void OpenHealth: removed; Android blocks it for sideloaded apps and nags every time -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove" />
+    <!-- Void OpenHealth: removed; Android blocks it for sideloaded apps and nags every time -->
+    <uses-permission android:name="android.permission.SEND_SMS" tools:node="remove" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <!-- Schedule exact alarms (eg. for DST changes) -->

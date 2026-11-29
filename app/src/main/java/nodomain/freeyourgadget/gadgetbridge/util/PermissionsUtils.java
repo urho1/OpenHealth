@@ -143,23 +143,11 @@ public class PermissionsUtils {
         addPermission(permissionsList, activity, Manifest.permission.READ_CALENDAR,
                 R.string.permission_calendar_title, R.string.permission_calendar_summary,
                 false, R.drawable.ic_calendar_month, R.color.accent_mint);
-        addPermission(permissionsList, activity, Manifest.permission.RECEIVE_SMS,
-                R.string.permission_receive_sms_title, R.string.permission_receive_sms_summary,
-                false, R.drawable.ic_message_outline, R.color.accent_pink);
-        addPermission(permissionsList, activity, Manifest.permission.SEND_SMS,
-                R.string.permission_send_sms_title, R.string.permission_send_sms_summary,
-                false, R.drawable.ic_message_outline, R.color.accent_pink);
-        addPermission(permissionsList, activity, Manifest.permission.READ_CALL_LOG,
-                R.string.permission_read_call_log_title, R.string.permission_read_call_log_summary,
-                false, R.drawable.ic_phone_missed_outline, R.color.pulse_ring_cal);
         addPermission(permissionsList, activity, Manifest.permission.READ_PHONE_STATE,
                 R.string.permission_read_phone_state_title, R.string.permission_read_phone_state_summary,
                 false, R.drawable.ic_phone_outline, R.color.pulse_ring_cal);
         addPermission(permissionsList, activity, Manifest.permission.CALL_PHONE,
                 R.string.permission_call_phone_title, R.string.permission_call_phone_summary,
-                false, R.drawable.ic_phone_outline, R.color.pulse_ring_cal);
-        addPermission(permissionsList, activity, Manifest.permission.PROCESS_OUTGOING_CALLS,
-                R.string.permission_process_outgoing_calls_title, R.string.permission_process_outgoing_calls_summary,
                 false, R.drawable.ic_phone_outline, R.color.pulse_ring_cal);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             addPermission(permissionsList, activity, Manifest.permission.ANSWER_PHONE_CALLS,
