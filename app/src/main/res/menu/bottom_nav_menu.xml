@@ -1,21 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- OpenHealth: Idag / Sömn / Hälsa / Kropp / Fasta -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
-        android:title="@string/pulse_tab_today"
+        android:title="@string/oh_tab_idag"
         android:id="@+id/bottom_nav_today"
         android:icon="@drawable/ic_ms_today" />
     <item
-        android:title="@string/pulse_tab_fitness"
-        android:id="@+id/bottom_nav_fitness"
-        android:icon="@drawable/ic_ms_active" />
-    <item
-        android:title="@string/pulse_tab_sleep"
+        android:title="@string/oh_tab_somn"
         android:id="@+id/bottom_nav_sleep"
         android:icon="@drawable/ic_ms_sleep" />
     <item
-        android:title="@string/pulse_tab_health"
+        android:title="@string/oh_tab_halsa"
         android:id="@+id/bottom_nav_health"
         android:icon="@drawable/ic_ms_health" />
+    <item
+        android:title="@string/oh_tab_kropp"
+        android:id="@+id/bottom_nav_kropp"
+        android:icon="@drawable/ic_monitor_weight" />
+    <item
+        android:title="@string/oh_tab_fasta"
+        android:id="@+id/bottom_nav_fasta"
+        android:icon="@drawable/ic_timer" />
 
 </menu>

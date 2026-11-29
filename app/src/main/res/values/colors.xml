@@ -132,24 +132,24 @@
 
     <!-- Pulse: zachy.cc aesthetic — near-black blue surfaces + neon-blue/cyan -->
     <!-- Pulse light-mode palette (dark variants live in values-night/colors.xml) -->
-    <color name="pulse_bg">#F4F5F7</color>
+    <color name="pulse_bg">#F3F5F4</color>
     <color name="pulse_card">#FFFFFF</color>
-    <color name="pulse_card_alt">#E4E7EC</color>
-    <color name="pulse_neon">#1488D6</color>
-    <color name="pulse_neon_cyan">#0E9DC4</color>
-    <color name="pulse_ring_steps">#0E9DC4</color>
-    <color name="pulse_ring_hr">#E5484D</color>
-    <color name="pulse_ring_cal">#E07B1F</color>
-    <color name="pulse_purple">#6A40E0</color>
-    <color name="pulse_mint">#1FA877</color>
-    <color name="pulse_text">#16181D</color>
-    <color name="pulse_text_dim">#6B6F78</color>
+    <color name="pulse_card_alt">#E3E8E5</color>
+    <color name="pulse_neon">#1F8F62</color>
+    <color name="pulse_neon_cyan">#2F7DB8</color>
+    <color name="pulse_ring_steps">#1F8F62</color>
+    <color name="pulse_ring_hr">#C9474A</color>
+    <color name="pulse_ring_cal">#B86A1C</color>
+    <color name="pulse_purple">#5161D6</color>
+    <color name="pulse_mint">#1F8F62</color>
+    <color name="pulse_text">#151A18</color>
+    <color name="pulse_text_dim">#5C6862</color>
     <!-- Pulse accent choices (light-mode values; dark variants in values-night) -->
-    <color name="accent_blue">#1488D6</color>
-    <color name="accent_violet">#6A40E0</color>
-    <color name="accent_coral">#E5484D</color>
-    <color name="accent_mint">#1FA877</color>
-    <color name="accent_pink">#D6248C</color>
+    <color name="accent_blue">#2F7DB8</color>
+    <color name="accent_violet">#6A55D6</color>
+    <color name="accent_coral">#C9474A</color>
+    <color name="accent_mint">#1F8F62</color>
+    <color name="accent_pink">#C23C86</color>
 
     <drawable name="selected">@color/accent</drawable>
 

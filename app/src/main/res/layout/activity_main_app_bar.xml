@@ -63,6 +63,7 @@
         app:itemTextColor="@color/pulse_nav_item"
         app:itemActiveIndicatorStyle="@style/Pulse.NavIndicator"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

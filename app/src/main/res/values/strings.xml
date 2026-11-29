@@ -721,7 +721,7 @@
     <string name="unknown">Unknown</string>
     <string name="test">Test</string>
     <string name="test_notification">Test notification</string>
-    <string name="this_is_a_test_notification_from_gadgetbridge">This is a test notification from Pulse</string>
+    <string name="this_is_a_test_notification_from_gadgetbridge">This is a test notification from OpenHealth</string>
     <string name="find_my_phone_notification">Find my phone</string>
     <string name="find_my_phone_companion_warning">Companion pairing is required for find phone. Click here for more information.</string>
     <string name="bluetooth_is_not_supported_">Bluetooth is not supported.</string>
@@ -1458,7 +1458,7 @@
     <string name="pref_summary_pebble_health_store_raw">Stores the data \"as is\", increasing the database usage to allow for later interpretation.</string>
     <string name="action_db_management">Data management</string>
     <string name="title_activity_db_management">Data management</string>
-    <string name="activity_db_management_import_export_explanation">The export/import operations use the following path (see below) to a directory on your device. This directory is accessible to other Android apps and your computer. Do note, that this directory and all containing files are deleted if you uninstall Pulse. Tip: use the .zip backup above instead. The data includes:\n Export_preference - global settings\n Export_preference_MAC - device specific settings\n Gadgetbridge - device and activity database\n Gadgetbridge_date - database exported on a date\n *.gpx - GPS recordings\n *.log - log files\nExpect to find your exported files (or place the files you want to import) there:</string>
+    <string name="activity_db_management_import_export_explanation">The export/import operations use the following path (see below) to a directory on your device. This directory is accessible to other Android apps and your computer. Do note, that this directory and all containing files are deleted if you uninstall OpenHealth. Tip: use the .zip backup above instead. The data includes:\n Export_preference - global settings\n Export_preference_MAC - device specific settings\n Gadgetbridge - device and activity database\n Gadgetbridge_date - database exported on a date\n *.gpx - GPS recordings\n *.log - log files\nExpect to find your exported files (or place the files you want to import) there:</string>
     <string name="dbmanagementactivvity_cannot_access_export_path">Cannot access export path. Please contact the developers.</string>
     <string name="dbmanagementactivity_exported_to">Exported to: %1$s</string>
     <string name="dbmanagementactivity_error_exporting_db">Error exporting DB: %1$s</string>
@@ -2433,7 +2433,7 @@
     <string name="notification_channel_low_battery_name">Low battery</string>
     <string name="notification_channel_full_battery_name">Full battery</string>
     <string name="notification_channel_gps">GPS tracking</string>
-    <string name="notification_gps_title">Pulse GPS</string>
+    <string name="notification_gps_title">OpenHealth GPS</string>
     <string name="notification_gps_text">Sending GPS location to %1$d devices</string>
     <string name="devicetype_amazfit_gts" translatable="false">Amazfit GTS</string>
     <string name="devicetype_amazfit_vergel" translatable="false">Amazfit Verge Lite</string>
@@ -2617,7 +2617,7 @@
     <string name="pref_summary_contextual_arabic">Enable this to support contextual Arabic</string>
     <string name="preferences_rtl_settings">Right To Left Support</string>
     <string name="share_log">Share log</string>
-    <string name="share_log_warning">Please keep in mind Pulse logs files that may contain lots of personal info, including but not limited to health data, unique identifiers (such as a device\'s MAC address), music preferences, etc. Consider editing the file and removing this info before sending the file to a public issue report.</string>
+    <string name="share_log_warning">Please keep in mind OpenHealth logs files that may contain lots of personal info, including but not limited to health data, unique identifiers (such as a device\'s MAC address), music preferences, etc. Consider editing the file and removing this info before sending the file to a public issue report.</string>
     <string name="warning">Warning!</string>
     <string name="note">Note</string>
     <string name="no_data">No data</string>
@@ -2796,7 +2796,7 @@
     <string name="about_title">About</string>
     <string name="about_version">Version %s</string>
     <string name="about_hash">Commit %s</string>
-    <string name="gpx_receiver_activity_title">GPX Receiver Pulse</string>
+    <string name="gpx_receiver_activity_title">GPX Receiver OpenHealth</string>
     <string name="text_receiver_activity_title">Send text to device</string>
     <string name="gpx_receiver_files_received">GPX file(s) received:</string>
     <string name="gpx_receiver_overwrite_some_files">Some file(s) already exist. Overwrite?</string>
@@ -4656,18 +4656,18 @@
     <string name="first_start_intro_welcome_to">Welcome to</string>
     <string name="first_start_intro_tag_line">Break free from the proprietary apps and cloud services of gadget vendors.</string>
     <string name="first_start_overview_title">Overview</string>
-    <string name="first_start_overview_desc">Pulse has two main views, each with their own purpose.</string>
+    <string name="first_start_overview_desc">OpenHealth has two main views, each with their own purpose.</string>
     <string name="first_start_overview_dashboard">The dashboard allows you to get a quick idea of how you\'re doing today. The calendar view shows the status of your goals over a whole month.</string>
     <string name="first_start_overview_devices">The devices view shows all devices you have configured and their status, and gives access to device specific functions such as detailed charts, settings, apps and alarms.</string>
     <string name="first_start_open_source_title">Open Source</string>
-    <string name="first_start_open_source_text">Pulse is an open source app, built on the Gadgetbridge project.\n\nIt contains no ads and no tracking. It keeps your data locally on your Android device, so it is 100% privacy friendly.\n\nVisit the website for more information, documentation and links.</string>
+    <string name="first_start_open_source_text">OpenHealth is an open source app, built on the Gadgetbridge project.\n\nIt contains no ads and no tracking. It keeps your data locally on your Android device, so it is 100% privacy friendly.\n\nVisit the website for more information, documentation and links.</string>
     <string name="first_start_permissions_title">Permissions</string>
-    <string name="first_start_permissions_desc">Pulse needs a lot of permissions to perform all its functions. Review the permissions and their purposes below.</string>
+    <string name="first_start_permissions_desc">OpenHealth needs a lot of permissions to perform all its functions. Review the permissions and their purposes below.</string>
     <string name="first_start_permissions_request_all_button">Request all permissions</string>
     <string name="first_start_permissions_do_not_ask_again">Do not ask again</string>
     <string name="first_start_permissions_do_not_ask_warning_summary">Not granting a permission might cause issues. You can open this screen again from the Settings screen.</string>
     <string name="first_start_permissions_request_button">Request</string>
-    <string name="pulse_permissions_subtitle">Grant everything for the full Pulse experience. Skip a permission and the feature it unlocks stays off until you come back.</string>
+    <string name="pulse_permissions_subtitle">Grant everything for the full OpenHealth experience. Skip a permission and the feature it unlocks stays off until you come back.</string>
     <string name="pulse_permissions_required_label">Required</string>
     <string name="pulse_permissions_optional_label">Optional — unlocks extra features</string>
     <string name="pulse_permissions_optional_caption">Each one you skip disables the feature below it. You can grant them later from settings.</string>
@@ -4963,7 +4963,7 @@
     <string name="activity_print_image_apply_dithering_switch">Apply Dithering</string>
     <string name="activity_print_image_upscale_switch">Upscale image</string>
     <string name="activity_print_label_print_size">Print size (px): %1$d x %2$d</string>
-    <string name="service_notification_collector_service_title">Pulse Notification Monitor</string>
+    <string name="service_notification_collector_service_title">OpenHealth Notification Monitor</string>
     <string name="service_notification_collector_service_text">Monitoring notifications in background</string>
     <string name="devicetype_imiki_frame_2" translatable="false">IMIKI Frame 2</string>
     <string name="devicetype_ollee_watch_one" translatable="false">Ollee Watch One</string>
@@ -5470,7 +5470,7 @@
     <string name="pulse_greeting_afternoon">Good afternoon</string>
     <string name="pulse_greeting_evening">Good evening</string>
     <!-- Onboarding -->
-    <string name="pulse_onboard_title">Welcome to Pulse</string>
+    <string name="pulse_onboard_title">Welcome to OpenHealth</string>
     <string name="pulse_onboard_tagline">Your Garmin, beautifully — and entirely on your phone.</string>
     <string name="pulse_onboard_p1_title">Private by design</string>
     <string name="pulse_onboard_p1_body">No cloud, no account. Your health data never leaves your device.</string>
@@ -5490,11 +5490,11 @@
     <string name="pulse_onboard_theme_dark">Dark</string>
     <string name="pulse_onboard_theme_system">System</string>
     <string name="pulse_onboard_permissions_title">Permissions</string>
-    <string name="pulse_onboard_permissions_body">Pulse needs Bluetooth to talk to your watch, and notification access to forward alerts to it. Nothing leaves your phone.</string>
+    <string name="pulse_onboard_permissions_body">OpenHealth needs Bluetooth to talk to your watch, and notification access to forward alerts to it. Nothing leaves your phone.</string>
     <string name="pulse_onboard_permissions_review">Review permissions</string>
     <string name="pulse_onboard_start_title">You\'re set</string>
-    <string name="pulse_widget_steps_description">Pulse steps</string>
-    <string name="pulse_qs_tile_label">Pulse Steps</string>
+    <string name="pulse_widget_steps_description">OpenHealth steps</string>
+    <string name="pulse_qs_tile_label">OpenHealth Steps</string>
     <string name="pulse_qs_steps_label">%1$s steps</string>
     <string name="pulse_avatar_initial" translatable="false">Z</string>
     <string name="pulse_of_goal">of %1$s</string>
@@ -5629,7 +5629,7 @@
     <string name="pulse_sleep_insight_under">%1$s short of your %2$s goal</string>
     <string name="pulse_sleep_insight_deep">Deep sleep was %1$d%% of your night</string>
     <string name="pulse_widget_pick_stats">Stats — pick up to 3</string>
-    <string name="pulse_widget_description">Your Pulse stats at a glance</string>
+    <string name="pulse_widget_description">Your OpenHealth stats at a glance</string>
     <string name="pulse_widget_preview">Preview</string>
     <string name="pulse_widget_device_hint">Tap to choose device</string>
     <string name="pref_header_device">Device</string>
@@ -5640,13 +5640,13 @@
     <string name="pulse_widget_save">Add to home screen</string>
     <string name="pulse_widget_none">None</string>
     <string name="pulse_widget_title">Configure widget</string>
-    <string name="pulse_widget_strip_label">Pulse Stat strip</string>
+    <string name="pulse_widget_strip_label">OpenHealth Stat strip</string>
     <string name="pulse_widget_strip_desc">2–4 stats with progress bars</string>
-    <string name="pulse_widget_stat_label">Pulse Stat</string>
+    <string name="pulse_widget_stat_label">OpenHealth Stat</string>
     <string name="pulse_widget_stat_desc">One stat, big, with goal progress</string>
-    <string name="pulse_widget_rings_label">Pulse Rings</string>
+    <string name="pulse_widget_rings_label">OpenHealth Rings</string>
     <string name="pulse_widget_rings_desc">One goal as a ring, plus sub-stats</string>
-    <string name="pulse_widget_vitals_label">Pulse Vitals</string>
+    <string name="pulse_widget_vitals_label">OpenHealth Vitals</string>
     <string name="pulse_widget_vitals_desc">A headline metric with a trend list</string>
     <string name="pulse_widget_metric">Metric</string>
     <string name="pulse_widget_headline">Headline</string>
@@ -5659,7 +5659,7 @@
     <string name="pulse_widget_theme_dark">Dark</string>
     <string name="pulse_widget_tap">Tap opens</string>
     <string name="pulse_widget_tap_charts">Charts</string>
-    <string name="pulse_widget_tap_home">Pulse home</string>
+    <string name="pulse_widget_tap_home">OpenHealth home</string>
     <string name="pulse_widget_tap_health">Health tab</string>
     <string name="pulse_accent_blue">Blue</string>
     <string name="pulse_accent_violet">Violet</string>
@@ -5676,7 +5676,7 @@
     <string name="pulse_drawer_subtitle">by zoop</string>
     <string name="pulse_active_label">Active</string>
     <string name="pulse_set_step_goal">Set daily step goal</string>
-    <string name="pulse_step_goal_hint">Sets the goal shown in Pulse. To change the goal on the watch itself, tap \"On watch\" (only if your Garmin exposes it in its own settings).</string>
+    <string name="pulse_step_goal_hint">Sets the goal shown in OpenHealth. To change the goal on the watch itself, tap \"On watch\" (only if your Garmin exposes it in its own settings).</string>
     <string name="pulse_goal_on_watch">On watch</string>
     <string name="pulse_loading">Loading…</string>
     <string name="pulse_weather_title">Weather</string>
@@ -5687,11 +5687,11 @@
     <string name="pulse_onboard_weather_title">Weather on your watch</string>
     <string name="pulse_onboard_weather_body">Pick where your watch gets weather from. You can change this later in Settings.</string>
     <string name="pulse_onboard_weather_openmeteo">Open-Meteo</string>
-    <string name="pulse_onboard_weather_openmeteo_desc">Pulse fetches it directly. This is the only feature that uses the internet.</string>
+    <string name="pulse_onboard_weather_openmeteo_desc">OpenHealth fetches it directly. This is the only feature that uses the internet.</string>
     <string name="pulse_onboard_weather_breezy">Breezy Weather</string>
-    <string name="pulse_onboard_weather_breezy_desc">Get it from Breezy Weather or another weather app. Pulse stays fully offline.</string>
+    <string name="pulse_onboard_weather_breezy_desc">Get it from Breezy Weather or another weather app. OpenHealth stays fully offline.</string>
     <string name="pulse_onboard_weather_skip">No weather</string>
-    <string name="pulse_onboard_weather_skip_desc">Your watch won\'t receive weather. Pulse stays fully offline.</string>
+    <string name="pulse_onboard_weather_skip_desc">Your watch won\'t receive weather. OpenHealth stays fully offline.</string>
     <string name="pulse_weather_use_location">Use phone location</string>
     <string name="pulse_weather_use_location_summary">Fetch weather for where you are right now</string>
     <string name="pulse_weather_city">City</string>
@@ -5700,8 +5700,8 @@
     <string name="pulse_weather_refresh_summary">Fetch and send weather to your watch</string>
     <string name="pulse_weather_refreshing">Fetching weather…</string>
     <string name="pulse_report_title">Report a problem</string>
-    <string name="pulse_report_intro">Send your recent Pulse logs to the developer to help track down a bug.</string>
-    <string name="pulse_report_includes">The bundle has app logs, recent system log output, and details about your phone and watch. Logs can contain personal data — notification text, contact and caller names, calendar entries, and the location Pulse uses for weather. It is uploaded over HTTPS and only when you tap send.</string>
+    <string name="pulse_report_intro">Send your recent OpenHealth logs to the developer to help track down a bug.</string>
+    <string name="pulse_report_includes">The bundle has app logs, recent system log output, and details about your phone and watch. Logs can contain personal data — notification text, contact and caller names, calendar entries, and the location OpenHealth uses for weather. It is uploaded over HTTPS and only when you tap send.</string>
     <string name="pulse_report_note_hint">What went wrong? (optional)</string>
     <string name="pulse_report_crash_banner">A crash was just recorded and will be included in this report.</string>
     <string name="pulse_report_logging_off">Detailed logging is off, so this report will be thin. Turn it on, reproduce the problem, then come back and send.</string>
@@ -5712,7 +5712,7 @@
     <string name="pulse_report_send">Send debug logs</string>
     <string name="pulse_report_sending">Sending…</string>
     <string name="pulse_report_confirm_title">Send debug logs?</string>
-    <string name="pulse_report_confirm_msg">This uploads the log bundle to the Pulse developer. Only send it if you are OK with that.</string>
+    <string name="pulse_report_confirm_msg">This uploads the log bundle to the OpenHealth developer. Only send it if you are OK with that.</string>
     <string name="pulse_report_sent_title">Report sent</string>
     <string name="pulse_report_sent_msg">Reference: %1$s\n\nInclude this in your bug report so the developer can find it.</string>
     <string name="pulse_report_failed">Could not send the report: %1$s</string>

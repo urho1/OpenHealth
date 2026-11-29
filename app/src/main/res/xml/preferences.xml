@@ -214,7 +214,7 @@
             android:title="@string/pref_theme_black_background" />
 
         <ListPreference
-            android:defaultValue="blue"
+            android:defaultValue="mint"
             android:entries="@array/pulse_accent_entries"
             android:entryValues="@array/pulse_accent_values"
             android:icon="@drawable/ic_paint"

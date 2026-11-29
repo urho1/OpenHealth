@@ -241,14 +241,17 @@ public class ControlCenterv2 extends AppCompatActivity
         }
         navigationView.setOnItemSelectedListener(menuItem -> {
             final int itemId = menuItem.getItemId();
+            // OpenHealth: Idag / Sömn / Hälsa / Kropp / Fasta
             if (itemId == R.id.bottom_nav_today) {
                 viewPager.setCurrentItem(0, true);
-            } else if (itemId == R.id.bottom_nav_fitness) {
-                viewPager.setCurrentItem(1, true);
             } else if (itemId == R.id.bottom_nav_sleep) {
-                viewPager.setCurrentItem(2, true);
+                viewPager.setCurrentItem(1, true);
             } else if (itemId == R.id.bottom_nav_health) {
+                viewPager.setCurrentItem(2, true);
+            } else if (itemId == R.id.bottom_nav_kropp) {
                 viewPager.setCurrentItem(3, true);
+            } else if (itemId == R.id.bottom_nav_fasta) {
+                viewPager.setCurrentItem(4, true);
             }
             return true;
         });
@@ -316,7 +319,7 @@ public class ControlCenterv2 extends AppCompatActivity
         pagerAdapter = new MainFragmentsPagerAdapter(this);
         viewPager.setAdapter(pagerAdapter);
         // Pulse: preload all 4 tabs so switching is instant (stats warm off the UI thread now)
-        viewPager.setOffscreenPageLimit(3);
+        viewPager.setOffscreenPageLimit(4);
         applyOpenTabIntent(getIntent());
         // Always land on the Today tab
 
@@ -445,9 +448,11 @@ public class ControlCenterv2 extends AppCompatActivity
         }
         final int position;
         switch (tab) {
-            case "fitness": position = 1; break;
-            case "sleep":   position = 2; break;
-            case "health":  position = 3; break;
+            case "sleep":   position = 1; break;
+            case "health":  position = 2; break;
+            case "fitness": position = 0; break;
+            case "kropp":   position = 3; break;
+            case "fasta":   position = 4; break;
             default:        position = 0; break;
         }
         viewPager.post(() -> viewPager.setCurrentItem(position, false));
@@ -624,6 +629,11 @@ public class ControlCenterv2 extends AppCompatActivity
         AndroidUtils.setLanguage(this, language);
     }
 
+    /** OpenHealth: let the in-app screens jump between tabs. */
+    public void openTab(final int position) {
+        if (viewPager != null) viewPager.setCurrentItem(position, true);
+    }
+
     private class MainFragmentsPagerAdapter extends FragmentStateAdapter {
         public MainFragmentsPagerAdapter(FragmentActivity fa) {
             super(fa);
@@ -632,16 +642,17 @@ public class ControlCenterv2 extends AppCompatActivity
         @Override
         public Fragment createFragment(int position) {
             switch (position) {
-                case 1:  return DashboardFragment.newInstance("fitness");
-                case 2:  return DashboardFragment.newInstance("sleep");
-                case 3:  return DashboardFragment.newInstance("health");
-                default: return DashboardFragment.newInstance("today");
+                case 1:  return DashboardFragment.newInstance("sleep");
+                case 2:  return DashboardFragment.newInstance("health");
+                case 3:  return new nodomain.freeyourgadget.gadgetbridge.openhealth.KroppFragment();
+                case 4:  return new nodomain.freeyourgadget.gadgetbridge.openhealth.FastaFragment();
+                default: return new nodomain.freeyourgadget.gadgetbridge.openhealth.IdagFragment();
             }
         }
 
         @Override
         public int getItemCount() {
-            return 4;
+            return 5;
         }
     }
 }

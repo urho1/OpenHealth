@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OpenHealth strings -->
+<resources>
+    <string name="oh_tab_idag">Today</string>
+    <string name="oh_tab_somn">Sleep</string>
+    <string name="oh_tab_halsa">Health</string>
+    <string name="oh_tab_kropp">Body</string>
+    <string name="oh_tab_fasta">Fasting</string>
+    <string name="oh_greet_night">Good night</string>
+    <string name="oh_greet_morning">Good morning</string>
+    <string name="oh_greet_day">Good afternoon</string>
+    <string name="oh_greet_evening">Good evening</string>
+    <string name="oh_no_device_title">Connect your watch</string>
+    <string name="oh_no_device_body">Pair your Garmin to see sleep, heart rate and Body Battery here. Everything stays on your phone.</string>
+    <string name="oh_no_device_button">Find watch</string>
+    <string name="oh_dagsform">Readiness</string>
+    <string name="oh_form_none_title">Not enough data yet</string>
+    <string name="oh_form_none_body">Wear your watch tonight and sync in the morning.</string>
+    <string name="oh_form_high_title">Good day for training</string>
+    <string name="oh_form_mid_title">Take it steady</string>
+    <string name="oh_form_low_title">Focus on recovery</string>
+    <string name="oh_explain_sleep">You slept %1$s.</string>
+    <string name="oh_explain_hrv_up">HRV is above your average.</string>
+    <string name="oh_explain_hrv_down">HRV is below your average.</string>
+    <string name="oh_explain_fast">You are %1$d h into your fast.</string>
+    <string name="oh_explain_diet">%1$s is running.</string>
+    <string name="oh_energy">Energy</string>
+    <string name="oh_sleep">Sleep</string>
+    <string name="oh_fast_none_short">Not fasting</string>
+    <string name="oh_fast_start_hint">Tap to start</string>
+    <string name="oh_day_n">Day %1$d</string>
+    <string name="oh_goal_days">Goal %1$d days</string>
+    <string name="oh_goal_hours">Goal %1$d h</string>
+    <string name="oh_left">%1$s left</string>
+    <string name="oh_goal_reached">Goal reached!</string>
+    <string name="oh_weight">Weight</string>
+    <string name="oh_weight_add_hint">Add a weigh-in</string>
+    <string name="oh_sleep_footer">Deep %1$s · REM %2$s</string>
+    <string name="oh_no_data">No data yet</string>
+    <string name="oh_stress_n" translatable="false">Stress %1$d</string>
+    <string name="oh_resting_hr">Resting heart rate</string>
+    <string name="oh_activity_today">Activity today</string>
+    <string name="oh_steps_of">steps of %1$s</string>
+    <string name="oh_intensity_min">intensity min</string>
+    <string name="oh_water_of">water of %1$s</string>
+    <string name="oh_workouts">Workouts</string>
+    <string name="oh_mode_16_8" translatable="false">16:8</string>
+    <string name="oh_mode_18_6" translatable="false">18:6</string>
+    <string name="oh_mode_20_4" translatable="false">20:4</string>
+    <string name="oh_mode_omad" translatable="false">OMAD</string>
+    <string name="oh_mode_water">Water fast</string>
+    <string name="oh_mode_lchf" translatable="false">LCHF</string>
+    <string name="oh_mode_egg">Egg fast</string>
+    <string name="oh_fast_running">%1$s running</string>
+    <string name="oh_fast_none">No active fast</string>
+    <string name="oh_fast_change_start">Change start</string>
+    <string name="oh_fast_end">End fast</string>
+    <string name="oh_fast_started_earlier">Started earlier</string>
+    <string name="oh_fast_start_now">Start now</string>
+    <string name="oh_fast_end_msg">Save this fast of %1$s?</string>
+    <string name="oh_body_now">Your body right now</string>
+    <string name="oh_phase_0">Blood sugar rises after eating</string>
+    <string name="oh_phase_4">Blood sugar settles</string>
+    <string name="oh_phase_8">Glycogen stores start to drain</string>
+    <string name="oh_phase_12">Fat burning increases</string>
+    <string name="oh_phase_16">Ketosis begins for many</string>
+    <string name="oh_phase_18">Deeper ketosis</string>
+    <string name="oh_phase_24">Autophagy is thought to increase</string>
+    <string name="oh_water">Water</string>
+    <string name="oh_water_add_desc">Add a glass of water. Long-press to undo.</string>
+    <string name="oh_electrolytes">Electrolytes</string>
+    <string name="oh_el_salt" translatable="false">Salt</string>
+    <string name="oh_el_potassium">Potassium</string>
+    <string name="oh_el_magnesium" translatable="false">Magnesium</string>
+    <string name="oh_fast_history">Recent fasts</string>
+    <string name="oh_fast_disclaimer">Phases are general guidance and vary from person to person. Talk to a doctor before long fasts.</string>
+    <string name="oh_last_weighed">Last weighed %1$s</string>
+    <string name="oh_no_weight">No weigh-ins yet</string>
+    <string name="oh_add_weight">Add weight</string>
+    <string name="oh_change_30d">%1$s kg in 30 days</string>
+    <string name="oh_trend_hint">Weigh yourself a few times to see your trend.</string>
+    <string name="oh_composition">Body composition</string>
+    <string name="oh_body_fat">Body fat</string>
+    <string name="oh_muscle">Muscle mass</string>
+    <string name="oh_water_pct">Body water</string>
+    <string name="oh_bone">Bone mass</string>
+    <string name="oh_scale_coming">Fat, muscle, water and bone will appear here once your Huawei CH100 scale is connected.</string>
+    <string name="oh_recent_weights">Recent weigh-ins</string>
+</resources>
