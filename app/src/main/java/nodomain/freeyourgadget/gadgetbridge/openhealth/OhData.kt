@@ -125,23 +125,23 @@ object OhData {
 
             fun <T> latest(block: () -> T?): T? = try { block() } catch (_: Exception) { null }
 
-            val energy = latest { c.getBodyEnergySampleProvider(primary, session).getLatestSample(now) }
+            val energy = latest { c.getBodyEnergySampleProvider(primary, session)?.getLatestSample(now) }
                 ?.takeIf { it.timestamp >= todayStart }?.energy
-            val stress = latest { c.getStressSampleProvider(primary, session).getLatestSample(now) }
+            val stress = latest { c.getStressSampleProvider(primary, session)?.getLatestSample(now) }
                 ?.takeIf { it.timestamp >= todayStart }?.stress
-            val spo2 = latest { c.getSpo2SampleProvider(primary, session).getLatestSample(now) }
+            val spo2 = latest { c.getSpo2SampleProvider(primary, session)?.getLatestSample(now) }
                 ?.takeIf { it.timestamp >= todayStart - 12 * 3600_000L }?.spo2
-            val rhr = latest { c.getHeartRateRestingSampleProvider(primary, session).getLatestSample(now) }
+            val rhr = latest { c.getHeartRateRestingSampleProvider(primary, session)?.getLatestSample(now) }
                 ?.takeIf { it.timestamp >= todayStart - 12 * 3600_000L && it.heartRate > 0 }?.heartRate
-            val resp = latest { c.getRespiratoryRateSampleProvider(primary, session).getLatestSample(now) }
+            val resp = latest { c.getRespiratoryRateSampleProvider(primary, session)?.getLatestSample(now) }
                 ?.takeIf { it.timestamp >= todayStart - 12 * 3600_000L }?.respiratoryRate?.roundToInt()
 
             var hrv: Int? = null
             var hrvBase: Int? = null
             try {
                 val hp = c.getHrvValueSampleProvider(primary, session)
-                hrv = hp.getLatestSample(now)?.takeIf { it.timestamp >= todayStart - 12 * 3600_000L }?.value
-                val week = hp.getAllSamples(dayStart(-7).timeInMillis, todayStart).map { it.value }.filter { it > 0 }
+                hrv = hp?.getLatestSample(now)?.takeIf { it.timestamp >= todayStart - 12 * 3600_000L }?.value
+                val week = hp?.getAllSamples(dayStart(-7).timeInMillis, todayStart).orEmpty().map { it.value }.filter { it > 0 }
                 if (week.size >= 3) hrvBase = week.average().roundToInt()
             } catch (_: Exception) { }
 
@@ -157,7 +157,7 @@ object OhData {
             // Last night's main sleep session (ending before noon today).
             var score: Int? = null
             for (d in devices) {
-                val x = latest { d.deviceCoordinator.getSleepScoreProvider(d, session).getLatestSample(now) }
+                val x = latest { d.deviceCoordinator.getSleepScoreProvider(d, session)?.getLatestSample(now) }
                 if (x != null && x.timestamp >= todayStart - 12 * 3600_000L && x.sleepScore > 0) {
                     score = maxOf(score ?: 0, x.sleepScore)
                 }
@@ -169,7 +169,7 @@ object OhData {
             for (d in devices) {
                 try {
                     val samples = d.deviceCoordinator.getSampleProvider(d, session)
-                        .getAllActivitySamples(toSec - 24 * 3600, toSec)
+                        ?.getAllActivitySamples(toSec - 24 * 3600, toSec) ?: continue
                     for (ss in SleepAnalysis().calculateSleepSessions(samples)) {
                         val asleep = ss.lightSleepDuration + ss.deepSleepDuration + ss.remSleepDuration
                         if (asleep > bestAsleep) { bestAsleep = asleep; best = ss }
@@ -201,7 +201,7 @@ object OhData {
             val since = dayStart(-365).timeInMillis
             for (d in devices) {
                 try {
-                    d.deviceCoordinator.getWeightSampleProvider(d, session).getAllSamples(since, now)
+                    d.deviceCoordinator.getWeightSampleProvider(d, session)?.getAllSamples(since, now).orEmpty()
                         .filter { it.weightKg > 0f }
                         .forEach { weights += it.timestamp to it.weightKg }
                 } catch (_: Exception) { }
