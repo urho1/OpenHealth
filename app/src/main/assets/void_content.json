@@ -1,0 +1,1337 @@
+{
+ "modes": {
+  "water": {
+   "name": "Vattenfasta",
+   "short": "Vatten",
+   "emoji": "💧",
+   "kind": "fast",
+   "desc": "Endast vatten (samt salt/elektrolyter, svart kaffe eller te). Längre fastor kräver mer vila och elektrolyter.",
+   "goal": 72,
+   "min": 12,
+   "max": 120,
+   "step": 12,
+   "milestones": [
+    12,
+    24,
+    36,
+    48,
+    60,
+    72,
+    96
+   ]
+  },
+  "if168": {
+   "name": "16:8",
+   "short": "16:8",
+   "emoji": "⏱️",
+   "kind": "fast",
+   "desc": "Fasta 16 timmar, ät inom ett 8-timmarsfönster. Ett vardagsvänligt upplägg att upprepa dagligen.",
+   "goal": 16,
+   "min": 12,
+   "max": 20,
+   "step": 1,
+   "milestones": [
+    8,
+    12,
+    16
+   ]
+  },
+  "omad": {
+   "name": "OMAD",
+   "short": "OMAD",
+   "emoji": "🍽️",
+   "kind": "fast",
+   "desc": "En måltid om dagen. Fastan pågår mellan dagens måltider, vanligtvis runt 23 timmar.",
+   "goal": 23,
+   "min": 18,
+   "max": 24,
+   "step": 1,
+   "milestones": [
+    12,
+    18,
+    23
+   ]
+  },
+  "egg": {
+   "name": "Äggfasta",
+   "short": "Ägg",
+   "emoji": "🥚",
+   "kind": "diet",
+   "desc": "Kortvarigt upplägg baserat på ägg, smör och ost. Räknas i dagar.",
+   "goal": 72,
+   "min": 24,
+   "max": 120,
+   "step": 24
+  },
+  "lchf": {
+   "name": "LCHF",
+   "short": "LCHF",
+   "emoji": "🥑",
+   "kind": "diet",
+   "desc": "Lågt kolhydratintag, högre fett. Räknas i dagar så du kan följa en period.",
+   "goal": 336,
+   "min": 72,
+   "max": 1440,
+   "step": 24
+  }
+ },
+ "phases": {
+  "water": [
+   {
+    "h": 0,
+    "icon": "🍽️",
+    "label": "0–4h",
+    "name": "Matsmältning",
+    "desc": "Kroppen tar hand om senaste måltiden.",
+    "body": "Maten bryts ner och tas upp. Blodsocker och insulin är förhöjda, och kroppen lagrar överskottsenergi som glykogen i lever och muskler och som fett.",
+    "feel": [
+     "Mätthet",
+     "Lite trötthet efter måltiden",
+     "Inga fastesymptom än"
+    ],
+    "tips": [
+     "Drick ett glas vatten redan nu",
+     "Bestäm när du ska bryta — planeraren hjälper dig",
+     "Har du ätit salt mat blir första dygnet ofta lättare"
+    ]
+   },
+   {
+    "h": 4,
+    "icon": "📉",
+    "label": "4–12h",
+    "name": "Glukosförbränning",
+    "desc": "Insulinet sjunker och levern släpper ut lagrad glukos.",
+    "body": "När maten är upptagen sjunker insulinet. Levern börjar bryta ner sitt glykogen för att hålla blodsockret jämnt. Det här händer varje natt när du sover — kroppen är van.",
+    "feel": [
+     "Hunger vid dina vanliga måltidstider",
+     "Sötsug, särskilt på kvällen",
+     "Annars oftast helt normalt"
+    ],
+    "tips": [
+     "Hunger nu styrs mest av vana — den går över efter 15–20 min",
+     "Svart kaffe eller te går bra",
+     "Håll händerna och huvudet sysselsatta"
+    ]
+   },
+   {
+    "h": 12,
+    "icon": "🔥",
+    "label": "12–18h",
+    "name": "Fettförbränningen ökar",
+    "desc": "Glykogenet minskar och kroppen tar mer energi från fett.",
+    "body": "Leverns glykogenförråd börjar ta slut. Fettväven släpper ut fettsyror som musklerna använder som bränsle, och levern börjar göra små mängder ketoner av fettet.",
+    "feel": [
+     "Hungervågor som kommer och går",
+     "Lite irriterad eller rastlös",
+     "Vissa känner sig tvärtom klarare och lättare"
+    ],
+    "tips": [
+     "Första nypan salt i vattnet gör ofta skillnad",
+     "En promenad brukar dämpa hungern",
+     "Använd knappen Hunger nu när en våg kommer"
+    ]
+   },
+   {
+    "h": 18,
+    "icon": "⚡",
+    "label": "18–24h",
+    "name": "Ketos börjar",
+    "desc": "Ketonnivåerna stiger mätbart.",
+    "body": "Insulinet är lågt och ketonkroppar (främst beta-hydroxybutyrat) ökar i blodet. Hjärnan börjar använda ketoner som komplement till glukos. Kroppen gör samtidigt av med mer vätska och natrium.",
+    "feel": [
+     "Hungern blir ofta svagare än du trott",
+     "Huvudvärk eller trötthet kan dyka upp",
+     "Frusen om händer och fötter"
+    ],
+    "tips": [
+     "Salt, magnesium och kalium förebygger huvudvärk",
+     "Drick jämnt över dagen",
+     "Klä dig varmt"
+    ]
+   },
+   {
+    "h": 24,
+    "icon": "🌙",
+    "label": "24–48h",
+    "name": "Ketonproduktion",
+    "desc": "Glykogenet är i stort sett slut — ketoner tar över allt mer.",
+    "body": "Leverns glykogen är nästan slut. Kroppen gör glukos av glycerol från fett och av aminosyror (glukoneogenes) och ökar ketonproduktionen. Vikten sjunker snabbt, men en stor del är vätska och glykogen, inte fett.",
+    "feel": [
+     "Dag 2 är ofta den tuffaste",
+     "Yrsel om du reser dig snabbt",
+     "Sämre sömn och mer frusen",
+     "Lägre ork vid fysisk ansträngning"
+    ],
+    "tips": [
+     "Res dig långsamt",
+     "Prioritera elektrolyter och vila",
+     "Undvik tung träning — lätta promenader går bra",
+     "Bryt fastan om du mår dåligt — det är också ett bra beslut"
+    ]
+   },
+   {
+    "h": 48,
+    "icon": "🧠",
+    "label": "48–72h",
+    "name": "Djup ketos",
+    "desc": "Höga ketonnivåer. Hungern avtar för många.",
+    "body": "Ketonerna står nu för en stor del av hjärnans energi och insulinet är mycket lågt. Hungerhormonet ghrelin följer en dygnsrytm och blir för många svagare efter andra dygnet. Autofagi (cellernas städprocess) ökar vid fasta i djurstudier; hos människor är effekten svår att mäta och fortfarande omdiskuterad.",
+    "feel": [
+     "Mental klarhet hos vissa",
+     "Låg fysisk ork",
+     "Kall, torr mun, metallsmak eller \"ketonandedräkt\"",
+     "Pulsen kan gå upp lättare vid ansträngning"
+    ],
+    "tips": [
+     "Vila mycket och ta det lugnt",
+     "Fortsätt med salt, magnesium och kalium",
+     "Läs Bryta fastan rätt innan du äter"
+    ],
+    "warn": "Avbryt och kontakta vården vid hjärtklappning, bröstsmärta, svimning eller kraftig yrsel."
+   },
+   {
+    "h": 72,
+    "icon": "🏔️",
+    "label": "72h+",
+    "name": "Lång fasta",
+    "desc": "Lång fasta — lyssna extra noga på kroppen.",
+    "body": "Kroppen har ställt om helt till fett och ketoner och försöker spara på protein. Risken för elektrolytrubbningar ökar ju längre fastan pågår, och att börja äta igen behöver göras stegvis.",
+    "feel": [
+     "Stabil men svag",
+     "Kall",
+     "Lätt yr vid ansträngning"
+    ],
+    "tips": [
+     "Bryt med buljong och små portioner",
+     "Trappa upp maten under 1–2 dygn",
+     "Längre fastor än så här bör planeras med vården"
+    ],
+    "warn": "Fastor längre än cirka 3 dygn ökar riskerna. Är du osäker, prata med vården innan du fortsätter."
+   }
+  ],
+  "if168": [
+   {
+    "h": 0,
+    "icon": "🍽️",
+    "label": "0–4h",
+    "name": "Matsmältning",
+    "desc": "Kroppen tar hand om kvällens sista måltid.",
+    "body": "Maten bryts ner och tas upp. Insulinet är förhöjt medan näringen lagras. De flesta 16:8-fastor börjar på kvällen, så en stor del sover du dig igenom.",
+    "feel": [
+     "Mätthet",
+     "Normal kvällskänsla"
+    ],
+    "tips": [
+     "Ät gärna din sista måltid 2–3 timmar före läggdags",
+     "Undvik kvällssnacks efter att fönstret stängt"
+    ]
+   },
+   {
+    "h": 4,
+    "icon": "😴",
+    "label": "4–10h",
+    "name": "Insulinet sjunker",
+    "desc": "Blodsockret stabiliseras — du sover troligen.",
+    "body": "Insulinet sjunker och kroppen börjar använda lagrad energi. Under sömnen sköter levern blodsockret med hjälp av sitt glykogen, precis som varje natt.",
+    "feel": [
+     "Du sover — inget märks"
+    ],
+    "tips": [
+     "Bra sömn gör morgonen mycket lättare"
+    ]
+   },
+   {
+    "h": 10,
+    "icon": "🌅",
+    "label": "10–14h",
+    "name": "Morgonhungern",
+    "desc": "Hunger vid frukosttid är mest vana.",
+    "body": "Glykogenet i levern minskar. Kroppens hungerhormon ghrelin toppar vid de tider du brukar äta, så frukostsuget kommer av ren vana — och vänjer sig efter 1–2 veckor.",
+    "feel": [
+     "Frukosthunger som brukar gå över",
+     "Lite sötsug"
+    ],
+    "tips": [
+     "Vatten, kaffe eller te direkt på morgonen",
+     "Låt hungervågen passera — den varar sällan länge"
+    ]
+   },
+   {
+    "h": 14,
+    "icon": "🔥",
+    "label": "14–16h",
+    "name": "Fettförbränning",
+    "desc": "Lågt insulin — kroppen tar mer energi från fett.",
+    "body": "Insulinet är lågt och fettförbränningen ökar. Det här är den del av 16:8 där kroppen jobbar mest med lagrad energi.",
+    "feel": [
+     "Fokus och klarhet för många",
+     "Hunger som kommer och går"
+    ],
+    "tips": [
+     "Planera vad du ska äta när fönstret öppnar",
+     "En promenad nu är extra bra"
+    ]
+   },
+   {
+    "h": 16,
+    "icon": "🥗",
+    "label": "16h+",
+    "name": "Ätfönstret öppet",
+    "desc": "Målet nått — dags att äta.",
+    "body": "Du har fastat 16 timmar och har 8 timmar att äta på. Fastan ger mest effekt om måltiderna i fönstret är näringsrika — inte om man kompenserar med extra mycket.",
+    "feel": [
+     "Hunger",
+     "Nöjdhet över att ha klarat det"
+    ],
+    "tips": [
+     "Börja med protein och grönsaker",
+     "Ät lugnt och sluta när du är mätt",
+     "Försök stänga fönstret samma tid varje dag"
+    ]
+   }
+  ],
+  "omad": [
+   {
+    "h": 0,
+    "icon": "🍽️",
+    "label": "0–4h",
+    "name": "Matsmältning",
+    "desc": "Dagens enda måltid tas om hand.",
+    "body": "En stor måltid tar längre tid att smälta. Blodsocker och insulin är förhöjda en stund medan näringen lagras.",
+    "feel": [
+     "Mätthet",
+     "Trötthet efter maten — vanligt efter en stor måltid"
+    ],
+    "tips": [
+     "Se till att måltiden innehåller protein, grönsaker och fett",
+     "Drick vatten till och efter maten"
+    ]
+   },
+   {
+    "h": 4,
+    "icon": "📉",
+    "label": "4–12h",
+    "name": "Insulinet sjunker",
+    "desc": "Kroppen börjar använda lagrad energi.",
+    "body": "Maten är upptagen och insulinet sjunker. Levern håller blodsockret jämnt med sitt glykogen. Mycket av den här delen sover du dig igenom.",
+    "feel": [
+     "Oftast inget särskilt"
+    ],
+    "tips": [
+     "Sov gott — det gör nästa dag lättare"
+    ]
+   },
+   {
+    "h": 12,
+    "icon": "🔥",
+    "label": "12–18h",
+    "name": "Fettförbränning",
+    "desc": "Insulinet är lågt och fettförbränningen ökar.",
+    "body": "Glykogenet minskar och kroppen tar mer energi från fett. Små mängder ketoner börjar bildas.",
+    "feel": [
+     "Hunger vid gamla måltidstider",
+     "God koncentration för många"
+    ],
+    "tips": [
+     "Vatten, kaffe och te håller dig igång",
+     "Var beredd på hunger runt lunch — den går över"
+    ]
+   },
+   {
+    "h": 18,
+    "icon": "⏳",
+    "label": "18–23h",
+    "name": "Sista sträckan",
+    "desc": "Hungern är ofta starkast just före måltiden.",
+    "body": "Lätt ketos kan börja. Ghrelin stiger inför den tid du brukar äta, så de sista timmarna känns ofta längst.",
+    "feel": [
+     "Starkare hungervågor",
+     "Lite irriterad eller ofokuserad"
+    ],
+    "tips": [
+     "En nypa salt i vattnet hjälper",
+     "Förbered måltiden så du inte äter i panik",
+     "Använd Hunger nu om en våg kommer"
+    ]
+   },
+   {
+    "h": 23,
+    "icon": "🥘",
+    "label": "23h+",
+    "name": "Måltidsdags",
+    "desc": "Dags för dagens måltid.",
+    "body": "En måltid ska täcka hela dagens behov. Ät tillräckligt med protein och fibrer, annars blir det svårt att hålla upplägget över tid.",
+    "feel": [
+     "Hunger",
+     "Lättnad"
+    ],
+    "tips": [
+     "Börja med vatten eller soppa",
+     "Protein, grönsaker, fett och fiberrika kolhydrater",
+     "Ät lugnt — ta minst 20 minuter"
+    ]
+   }
+  ],
+  "egg": [
+   {
+    "h": 0,
+    "icon": "🥚",
+    "label": "Dag 1",
+    "name": "Omställning",
+    "desc": "Kolhydraterna försvinner och glykogenet börjar minska.",
+    "body": "Ägg, smör och ost ger nästan inga kolhydrater. Kroppen gör av med glykogen och vätska som är bundet till det, så vikten sjunker redan första dygnet.",
+    "feel": [
+     "Sug efter bröd och sött",
+     "Mätthet — proteinet mättar bra"
+    ],
+    "tips": [
+     "Variera tillagningen: kokta, stekta, omelett",
+     "Salta maten ordentligt",
+     "Drick mycket vatten"
+    ]
+   },
+   {
+    "h": 24,
+    "icon": "⚡",
+    "label": "Dag 2",
+    "name": "Ketos börjar",
+    "desc": "Ketonerna stiger. \"Keto-influensa\" kan dyka upp.",
+    "body": "Med mycket lite kolhydrater börjar levern göra ketoner. Övergången kan ge övergående symtom innan kroppen vant sig.",
+    "feel": [
+     "Huvudvärk eller trötthet",
+     "Mindre hunger än väntat",
+     "Matleda"
+    ],
+    "tips": [
+     "Buljong eller salt vatten mot huvudvärk",
+     "Ta det lugnt med träning"
+    ]
+   },
+   {
+    "h": 48,
+    "icon": "📉",
+    "label": "Dag 3",
+    "name": "Stabilisering",
+    "desc": "Hungern är ofta låg och energin jämnare.",
+    "body": "Kroppen har ställt om mer mot fett och ketoner. En stor del av viktnedgången hittills är vätska och glykogen.",
+    "feel": [
+     "Jämn energi",
+     "Tydlig matleda",
+     "Trög mage — lite fiber"
+    ],
+    "tips": [
+     "Mycket vatten mot förstoppning",
+     "Planera hur du ska avsluta perioden"
+    ]
+   },
+   {
+    "h": 72,
+    "icon": "🏁",
+    "label": "Dag 4–5",
+    "name": "Avslutning",
+    "desc": "Ett kort upplägg — avsluta efter 3–5 dagar.",
+    "body": "Äggfasta är väldigt ensidig och saknar fibrer och flera vitaminer. Den är tänkt som en kort period, inte som långsiktig kost.",
+    "feel": [
+     "Stark matleda",
+     "Stabil hunger"
+    ],
+    "tips": [
+     "Gå tillbaka till varierad kost med grönsaker och fibrer",
+     "Räkna med att vikten går upp 1–2 kg av vätska — det är normalt"
+    ],
+    "warn": "Har du högt kolesterol, njur- eller gallproblem — prata med vården innan du kör äggfasta."
+   }
+  ],
+  "lchf": [
+   {
+    "h": 0,
+    "icon": "🥑",
+    "label": "Dag 1–2",
+    "name": "Glykogenet töms",
+    "desc": "Kroppen gör av med lagrade kolhydrater.",
+    "body": "Med lite kolhydrater använder kroppen upp sitt glykogen. Varje gram glykogen binder vatten, så vikten sjunker snabbt de första dagarna — mest vätska.",
+    "feel": [
+     "Sötsug",
+     "Mer kissnödig"
+    ],
+    "tips": [
+     "Salta maten mer än vanligt",
+     "Ha LCHF-vänliga mellanmål hemma (ost, nötter, ägg)"
+    ]
+   },
+   {
+    "h": 48,
+    "icon": "🤒",
+    "label": "Dag 3–5",
+    "name": "\"Keto-influensa\"",
+    "desc": "Övergångssymtom är vanliga men går över.",
+    "body": "Kroppen håller på att ställa om från kolhydrater till fett och ketoner. Samtidigt förlorar du natrium och vätska, vilket förklarar många av symtomen.",
+    "feel": [
+     "Huvudvärk",
+     "Trötthet och irritation",
+     "Hjärndimma",
+     "Sug efter kolhydrater"
+    ],
+    "tips": [
+     "Salt och vätska — buljong är perfekt",
+     "Magnesium på kvällen",
+     "Ge det några dagar — det brukar vända"
+    ]
+   },
+   {
+    "h": 120,
+    "icon": "⚡",
+    "label": "Dag 6–14",
+    "name": "Ketos etableras",
+    "desc": "Energin stabiliseras för många.",
+    "body": "Kroppen blir bättre på att använda fett och ketoner. Blodsockret svänger mindre, vilket många märker som jämnare energi och mindre sug.",
+    "feel": [
+     "Jämnare energi",
+     "Mindre sötsug",
+     "Längre mellan måltiderna"
+    ],
+    "tips": [
+     "Ät grönsaker — de ger fibrer och vitaminer",
+     "Mät midjan, den visar mer än vågen nu"
+    ]
+   },
+   {
+    "h": 336,
+    "icon": "🏃",
+    "label": "Vecka 3–6",
+    "name": "Fettanpassning",
+    "desc": "Kroppen blir effektivare på fett som bränsle.",
+    "body": "Musklerna anpassar sig till att använda mer fett. Ork och prestation vid träning brukar komma tillbaka gradvis under de här veckorna.",
+    "feel": [
+     "Träningsorken återvänder",
+     "Stabil aptit"
+    ],
+    "tips": [
+     "Fokusera på matkvalitet: fisk, ägg, kött, grönsaker, nötter",
+     "Variera fettkällorna (olivolja, fet fisk, avokado)"
+    ]
+   },
+   {
+    "h": 1008,
+    "icon": "🧭",
+    "label": "Vecka 7+",
+    "name": "Långsiktigt",
+    "desc": "Fokus på hållbarhet.",
+    "body": "Efter några veckor handlar det mest om att kosten ska fungera i vardagen och vara näringsmässigt komplett.",
+    "feel": [
+     "Upplägget känns som vardag"
+    ],
+    "tips": [
+     "Mycket grönsaker och fibrer",
+     "Kontrollera gärna blodfetterna vid vårdbesök om du kör LCHF länge"
+    ],
+    "warn": "Har du diabetes eller tar blodtrycks- eller diabetesmedicin — prata med vården, eftersom doserna kan behöva justeras."
+   }
+  ]
+ },
+ "intake": [
+  {
+   "id": "salt",
+   "emoji": "🧂",
+   "name": "Salt",
+   "unit": "doser"
+  },
+  {
+   "id": "magnesium",
+   "emoji": "💊",
+   "name": "Magnesium",
+   "unit": "doser"
+  },
+  {
+   "id": "potassium",
+   "emoji": "🥬",
+   "name": "Kalium",
+   "unit": "doser"
+  }
+ ],
+ "ratings": [
+  {
+   "id": "energy",
+   "label": "⚡ Energi",
+   "color": "#00d4ff"
+  },
+  {
+   "id": "hunger",
+   "label": "🍽️ Hunger",
+   "color": "#ff8844"
+  },
+  {
+   "id": "focus",
+   "label": "🎯 Fokus",
+   "color": "#9944ff"
+  }
+ ],
+ "quotes": [
+  "Din kropp är starkare än ditt sinne tror.",
+  "Varje timme du fullföljer är ett löfte du håller till dig själv.",
+  "Hunger är inte en nödsituation — det är en känsla.",
+  "De starkaste sinnen bär den djupaste disciplinen.",
+  "Tystnaden inom dig är styrka, inte tomhet.",
+  "Rädsla är bara din hjärna som vill att du ska stanna kvar i det bekväma.",
+  "Du är inte din hunger.",
+  "En timme till. Bara en.",
+  "Kroppen anpassar sig. Sinnet måste leda vägen.",
+  "Du har klarat svårare saker än detta.",
+  "Vattenfasta är meditationen i din kropp.",
+  "Varje fas du passerar är ett genombrott.",
+  "Stillhet är inte svaghet — det är kontroll.",
+  "De flesta hade gett upp vid timme tre. Du är fortfarande här.",
+  "Din framtida kropp tackar dig idag.",
+  "Disciplin är att välja vad du vill mest över vad du vill nu.",
+  "Det är mörkt innan det ljusnar. Håll ut.",
+  "Fasta är inte straff — det är respekt för din kropp.",
+  "Ketoner är din hjärnas renaste bränsle.",
+  "Du är på rätt väg. Fortsätt.",
+  "Hunger kommer i vågor. Vänta ut den — den passerar alltid.",
+  "Ditt sinne tänker det är kris. Din kropp vet att det är transformation.",
+  "Kroppen städar och reparerar i sin egen takt.",
+  "Varje minut av fokus är en seger.",
+  "Det händer saker nu som du inte kan se.",
+  "Du bygger karaktär timme för timme.",
+  "Trötthet är temporär. Stolthet är permanent.",
+  "Din kropp har gjort detta i miljoner år. Lita på processen.",
+  "Varje cell i din kropp är i rörelse just nu.",
+  "En naturlig process — din kropp är byggd för detta.",
+  "Fasta är inte frånvaro av mat. Det är närvaro av fokus.",
+  "Enkelt är inte alltid lätt. Men det är alltid värt det.",
+  "Den inre kampen skapar yttre styrka.",
+  "Varje gång du väljer disciplin, vinner du.",
+  "Du skriver din historia timme för timme.",
+  "Ingen ser det du gör nu. Men du vet. Det räcker.",
+  "Stark nog att välja obehaget för vad det ger.",
+  "Ditt bästa jag väntar på andra sidan.",
+  "Lugn mage, klart sinne.",
+  "Ingenting värdefullt är lätt.",
+  "Vad vill du berätta för dig själv om ett år?",
+  "Hunger går i vågor. Yrsel och hjärtklappning är något annat — då bryter du.",
+  "Det tar 20 minuter för hunger att gå över. Bara vänta.",
+  "Vatten är ditt vapen. Drick och fortsätt.",
+  "En dag på en gång. En timme på en gång.",
+  "Träna sinnet, kroppen följer.",
+  "Varje fasta är ett kapitel i din transformation.",
+  "Välj dig själv — igen och igen.",
+  "Obehaget är beviset att du växer.",
+  "Kroppen säger till när det räcker. Lyssna.",
+  "Du är i kontroll. Inte hungern.",
+  "Stolthet är att veta att du valde rätt när det var svårt.",
+  "Mentalt fokus är lika viktigt som fysisk styrka.",
+  "Svårt idag. Starkare imorgon.",
+  "Fasta rensar — kropp, tanke, intention.",
+  "Du är inte tom. Du är fri.",
+  "Vad du väljer idag formar vem du är.",
+  "Din styrka definieras av dina svåraste ögonblick.",
+  "Kroppen lever i nuet. Sinnet lever i fruktan. Välj nuet.",
+  "Pausa. Andas. Fortsätt.",
+  "Det värsta är redan bakom dig.",
+  "Ketogen klarhet är verklig — du är nära.",
+  "Insulinkänsligheten ökar med varje timme.",
+  "Du gör vad 99% aldrig försöker.",
+  "Stiltje är styrka som ackumuleras.",
+  "Varje fasta gör nästa lättare.",
+  "Du är i ett samtal med din kropp. Lyssna.",
+  "Ingenting bromsar dig utom ditt eget sinne.",
+  "Kroppen är ett instrument — du är musikern.",
+  "Välj disciplin. Den väljer aldrig bort dig.",
+  "Du är långt ifrån svag.",
+  "Fasta är en gåva du ger din framtida kropp.",
+  "Varje halvtimme är en seger att fira.",
+  "Lugn är också styrka.",
+  "Din kropp förtjänar det bästa. Det bästa kräver uppoffringar.",
+  "Du är inne i processen. Det ser inte alltid vackert ut — men det är det.",
+  "Små val, upprepade, blir stora förändringar.",
+  "Var stolt. Du gör detta.",
+  "En timme i taget — och du bestämmer när det räcker.",
+  "Kroppens visdom överträffar ständigt tankens rädsla.",
+  "Mår du dåligt på riktigt? Då äter du. Fastan finns kvar i morgon.",
+  "Ketos ger mentalt bränsle av ren klass.",
+  "Din vilja sätter inga gränser.",
+  "Vila i det obehagliga. Det är där du växer.",
+  "Ingenting i dag hindrar dig från att lyckas — ingenting.",
+  "Varje sekund av uthållighet är en investering.",
+  "Du är inte ensam i detta. Miljontals människor väljer detta varje dag.",
+  "Tänk på varför du startade.",
+  "Dina framtida vanor byggs av dina nuvarande val.",
+  "Rörelsefriheten du söker börjar med kontrollen du bygger nu.",
+  "Kroppen är ditt tempel. Vårda den väl.",
+  "Välj obekvämligheten — inte komforten.",
+  "Sug är inte samma sak som hunger. Känn efter vilket det är.",
+  "Varje minut är en bit av din historia.",
+  "Du är på väg. Håll kursen.",
+  "Kroppens transformation är tyst men kraftfull.",
+  "Att bryta i tid är också disciplin.",
+  "Vad är starkare — din vilja eller din hunger?",
+  "Svaret gavs redan när du tryckte START.",
+  "Du är disciplinens mästare — bevisa det igen."
+ ],
+ "refeed": [
+  {
+   "id": "short",
+   "max": 24,
+   "label": "Upp till 24 h",
+   "title": "Fasta upp till 24 timmar",
+   "steps": [
+    [
+     "🥗",
+     "Ät en vanlig, lagom stor måltid — du behöver ingen särskild upptrappning."
+    ],
+    [
+     "🍳",
+     "Börja gärna med protein och grönsaker och ta kolhydraterna sist. Det ger jämnare blodsocker."
+    ],
+    [
+     "🐢",
+     "Ät långsamt och sluta när du är mätt, inte proppmätt."
+    ]
+   ],
+   "avoid": [
+    "En jättemåltid eller mycket godis direkt"
+   ]
+  },
+  {
+   "id": "mid",
+   "max": 48,
+   "label": "24–48 h",
+   "title": "Fasta 24–48 timmar",
+   "steps": [
+    [
+     "💧",
+     "Börja med ett glas vatten med en nypa salt, eller en kopp buljong."
+    ],
+    [
+     "🍳",
+     "Efter 20–30 min: en liten måltid med protein och lite fett, t.ex. 2 ägg, avokado eller fisk med kokta grönsaker."
+    ],
+    [
+     "⏳",
+     "Vänta 1–2 timmar innan en vanlig måltid. Håll portionerna lagom resten av dagen."
+    ]
+   ],
+   "avoid": [
+    "Stora portioner pasta, bröd eller godis direkt",
+    "Tung, fet mat i en stor portion",
+    "Alkohol"
+   ]
+  },
+  {
+   "id": "long",
+   "max": 72,
+   "label": "48–72 h",
+   "title": "Fasta 48–72 timmar",
+   "steps": [
+    [
+     "🍵",
+     "Börja med 1–2 dl buljong och vänta 30–60 minuter."
+    ],
+    [
+     "🥚",
+     "Sedan en liten, mjuk måltid: ägg, kokt fisk, soppa eller kokta grönsaker."
+    ],
+    [
+     "⏳",
+     "Efter 2–3 timmar: ännu en liten måltid. Ät små portioner resten av dygnet."
+    ],
+    [
+     "📅",
+     "Dag 2: tillbaka till normal mat."
+    ]
+   ],
+   "avoid": [
+    "Socker och snabba kolhydrater första dygnet",
+    "Stora mängder råa grönsaker och tung mat",
+    "Alkohol"
+   ]
+  },
+  {
+   "id": "xl",
+   "max": 100000,
+   "label": "72 h+",
+   "title": "Fasta längre än 72 timmar",
+   "steps": [
+    [
+     "🍵",
+     "Samma start som för 48–72 h: buljong först, vänta, sedan små mjuka måltider."
+    ],
+    [
+     "📈",
+     "Trappa upp portionerna under 1–2 dygn i stället för att äta normalt direkt."
+    ],
+    [
+     "🧂",
+     "Fortsätt med salt och elektrolyter första dygnet."
+    ]
+   ],
+   "avoid": [
+    "Stora måltider första dygnet",
+    "Socker och alkohol"
+   ],
+   "warn": "Fastor längre än ungefär 5 dagar bör planeras med vården, eftersom det finns risk för så kallat refeeding-syndrom när man börjar äta igen."
+  }
+ ],
+ "refeedDiet": {
+  "id": "diet",
+  "label": "Ägg / LCHF",
+  "title": "Gå tillbaka från ägg eller LCHF",
+  "steps": [
+   [
+    "🌾",
+    "Lägg tillbaka kolhydraterna gradvis under några dagar i stället för allt på en gång."
+   ],
+   [
+    "🥦",
+    "Välj fiberrika källor först: grönsaker, bönor, linser, havre, frukt och fullkorn."
+   ],
+   [
+    "🍗",
+    "Behåll protein i varje måltid — det hjälper mot sötsug."
+   ]
+  ],
+  "avoid": [
+   "Att gå direkt till stora mängder bröd, pasta och godis"
+  ],
+  "note": "Vikten stiger ofta 1–2 kg när kolhydraterna kommer tillbaka. Det är vätska och glykogen, inte fett."
+ },
+ "symptoms": [
+  {
+   "id": "headache",
+   "emoji": "🤕",
+   "label": "Huvudvärk"
+  },
+  {
+   "id": "hunger",
+   "emoji": "🍽️",
+   "label": "Hunger"
+  },
+  {
+   "id": "energy",
+   "emoji": "⚡",
+   "label": "Energi"
+  },
+  {
+   "id": "dizzy",
+   "emoji": "😵",
+   "label": "Yrsel"
+  },
+  {
+   "id": "focus",
+   "emoji": "🎯",
+   "label": "Fokus"
+  },
+  {
+   "id": "cold",
+   "emoji": "🥶",
+   "label": "Frusen"
+  },
+  {
+   "id": "alert",
+   "emoji": "😊",
+   "label": "Pigg"
+  },
+  {
+   "id": "tired",
+   "emoji": "😴",
+   "label": "Trött"
+  },
+  {
+   "id": "nausea",
+   "emoji": "🤢",
+   "label": "Illamående"
+  },
+  {
+   "id": "heart",
+   "emoji": "💓",
+   "label": "Hjärtklappning"
+  },
+  {
+   "id": "clear",
+   "emoji": "✨",
+   "label": "Klarhet"
+  },
+  {
+   "id": "irritable",
+   "emoji": "😤",
+   "label": "Irritabel"
+  }
+ ],
+ "moods": [
+  "😊",
+  "😐",
+  "😔",
+  "💪",
+  "😤",
+  "🧘",
+  "😴",
+  "🥵"
+ ],
+ "achCats": [
+  [
+   "general",
+   "Allmänt"
+  ],
+  [
+   "water",
+   "💧 Vatten"
+  ],
+  [
+   "if168",
+   "⏱️ 16:8"
+  ],
+  [
+   "omad",
+   "🍽️ OMAD"
+  ],
+  [
+   "egg",
+   "🥚 Ägg"
+  ],
+  [
+   "lchf",
+   "🥑 LCHF"
+  ],
+  [
+   "health",
+   "❤️ Hälsa"
+  ]
+ ],
+ "achievements": [
+  {
+   "id": "first",
+   "cat": "general",
+   "icon": "🌱",
+   "name": "Första steget",
+   "req": "Avsluta din första fasta (minst 4 h) eller kostperiod (minst 1 dygn)"
+  },
+  {
+   "id": "h12",
+   "cat": "general",
+   "icon": "⚡",
+   "name": "12 timmar",
+   "req": "Fasta 12 timmar eller mer"
+  },
+  {
+   "id": "h24",
+   "cat": "general",
+   "icon": "🌙",
+   "name": "Ett dygn",
+   "req": "Fasta 24 timmar eller mer"
+  },
+  {
+   "id": "fasts5",
+   "cat": "general",
+   "icon": "⭐",
+   "name": "Veteranen",
+   "req": "5 avslutade fastor (minst 4 h) eller perioder (minst 1 dygn)"
+  },
+  {
+   "id": "fasts10",
+   "cat": "general",
+   "icon": "👑",
+   "name": "Mästaren",
+   "req": "10 avslutade fastor (minst 4 h) eller perioder (minst 1 dygn)"
+  },
+  {
+   "id": "fasts25",
+   "cat": "general",
+   "icon": "🏛️",
+   "name": "Legenden",
+   "req": "25 avslutade fastor (minst 4 h) eller perioder (minst 1 dygn)"
+  },
+  {
+   "id": "goal10",
+   "cat": "general",
+   "icon": "🎯",
+   "name": "Målmedveten",
+   "req": "Nå ditt mål 10 gånger"
+  },
+  {
+   "id": "hours100",
+   "cat": "general",
+   "icon": "⏳",
+   "name": "100 timmar",
+   "req": "Totalt 100 fastetimmar"
+  },
+  {
+   "id": "hours500",
+   "cat": "general",
+   "icon": "⌛",
+   "name": "500 timmar",
+   "req": "Totalt 500 fastetimmar"
+  },
+  {
+   "id": "streak3",
+   "cat": "general",
+   "icon": "📅",
+   "name": "Konsekvent",
+   "req": "3 dagar i rad med en avslutad fasta eller pågående period"
+  },
+  {
+   "id": "streak7",
+   "cat": "general",
+   "icon": "🏆",
+   "name": "En vecka",
+   "req": "7 dagar i rad med en avslutad fasta eller pågående period"
+  },
+  {
+   "id": "streak14",
+   "cat": "general",
+   "icon": "🔁",
+   "name": "Två veckor",
+   "req": "14 dagar i rad med en avslutad fasta eller pågående period"
+  },
+  {
+   "id": "explorer",
+   "cat": "general",
+   "icon": "🧪",
+   "name": "Utforskaren",
+   "req": "Testa 3 olika metoder"
+  },
+  {
+   "id": "allmodes",
+   "cat": "general",
+   "icon": "🌈",
+   "name": "Alla vägar",
+   "req": "Testa alla fem metoderna"
+  },
+  {
+   "id": "w_first",
+   "cat": "water",
+   "icon": "💧",
+   "name": "Första vattenfastan",
+   "req": "Avsluta en vattenfasta på minst 12 timmar"
+  },
+  {
+   "id": "w36",
+   "cat": "water",
+   "icon": "🌗",
+   "name": "Andra natten",
+   "req": "Vattenfasta i 36 timmar"
+  },
+  {
+   "id": "h48",
+   "cat": "water",
+   "icon": "🔥",
+   "name": "48 timmar",
+   "req": "Fasta 48 timmar eller mer"
+  },
+  {
+   "id": "h72",
+   "cat": "water",
+   "icon": "💎",
+   "name": "72 timmar",
+   "req": "Avsluta en 72-timmarsfasta"
+  },
+  {
+   "id": "void",
+   "cat": "water",
+   "icon": "🌌",
+   "name": "VOID",
+   "req": "Nå 100 % av en 72 h vattenfasta"
+  },
+  {
+   "id": "w5",
+   "cat": "water",
+   "icon": "🚰",
+   "name": "Vattenbäraren",
+   "req": "5 vattenfastor på minst 12 timmar"
+  },
+  {
+   "id": "w_total",
+   "cat": "water",
+   "icon": "🌊",
+   "name": "Djuphavet",
+   "req": "Totalt 100 timmar vattenfasta"
+  },
+  {
+   "id": "w_salt",
+   "cat": "water",
+   "icon": "🧂",
+   "name": "Saltkoll",
+   "req": "Vattenfasta ≥ 24 h med elektrolyter loggade varje dag"
+  },
+  {
+   "id": "i_first",
+   "cat": "if168",
+   "icon": "⏱️",
+   "name": "Första 16:8",
+   "req": "Nå målet i en 16:8-fasta"
+  },
+  {
+   "id": "i7",
+   "cat": "if168",
+   "icon": "📆",
+   "name": "Sju fönster",
+   "req": "7 lyckade 16:8"
+  },
+  {
+   "id": "i30",
+   "cat": "if168",
+   "icon": "🗓️",
+   "name": "En månads rytm",
+   "req": "30 lyckade 16:8"
+  },
+  {
+   "id": "i_row5",
+   "cat": "if168",
+   "icon": "🔗",
+   "name": "Kedjan",
+   "req": "16:8 fem dagar i rad"
+  },
+  {
+   "id": "i_week",
+   "cat": "if168",
+   "icon": "🧭",
+   "name": "Veckorytm",
+   "req": "5 lyckade 16:8 inom en vecka"
+  },
+  {
+   "id": "i_18",
+   "cat": "if168",
+   "icon": "⏫",
+   "name": "18:6",
+   "req": "Fasta 18 timmar i 16:8-läget"
+  },
+  {
+   "id": "o_first",
+   "cat": "omad",
+   "icon": "🍽️",
+   "name": "En måltid",
+   "req": "Nå målet i en OMAD"
+  },
+  {
+   "id": "o_row3",
+   "cat": "omad",
+   "icon": "🔗",
+   "name": "Tre i rad",
+   "req": "OMAD tre dagar i rad"
+  },
+  {
+   "id": "o7",
+   "cat": "omad",
+   "icon": "🍲",
+   "name": "OMAD-veckan",
+   "req": "7 lyckade OMAD"
+  },
+  {
+   "id": "o20",
+   "cat": "omad",
+   "icon": "🥇",
+   "name": "OMAD-proffs",
+   "req": "20 lyckade OMAD"
+  },
+  {
+   "id": "o24",
+   "cat": "omad",
+   "icon": "🕛",
+   "name": "Hela varvet",
+   "req": "En OMAD på 24 timmar"
+  },
+  {
+   "id": "e_first",
+   "cat": "egg",
+   "icon": "🥚",
+   "name": "Första ägget",
+   "req": "Avsluta en äggperiod på minst 1 dag"
+  },
+  {
+   "id": "e3",
+   "cat": "egg",
+   "icon": "🍳",
+   "name": "Tre dagar ägg",
+   "req": "Äggfasta i 3 dagar"
+  },
+  {
+   "id": "e5",
+   "cat": "egg",
+   "icon": "🐣",
+   "name": "Hela kartongen",
+   "req": "Äggfasta i 5 dagar"
+  },
+  {
+   "id": "e2",
+   "cat": "egg",
+   "icon": "🔄",
+   "name": "Comeback",
+   "req": "Gör två äggperioder på minst 1 dygn"
+  },
+  {
+   "id": "l7",
+   "cat": "lchf",
+   "icon": "🥑",
+   "name": "En vecka LCHF",
+   "req": "LCHF i 7 dagar"
+  },
+  {
+   "id": "l14",
+   "cat": "lchf",
+   "icon": "🥓",
+   "name": "Förbi influensan",
+   "req": "LCHF i 14 dagar"
+  },
+  {
+   "id": "l30",
+   "cat": "lchf",
+   "icon": "🧈",
+   "name": "En månad",
+   "req": "LCHF i 30 dagar"
+  },
+  {
+   "id": "l60",
+   "cat": "lchf",
+   "icon": "🫒",
+   "name": "Fettanpassad",
+   "req": "LCHF i 60 dagar"
+  },
+  {
+   "id": "l90",
+   "cat": "lchf",
+   "icon": "🏔️",
+   "name": "Livsstil",
+   "req": "LCHF i 90 dagar"
+  },
+  {
+   "id": "hydrated",
+   "cat": "health",
+   "icon": "💦",
+   "name": "Hydrerad",
+   "req": "Nå vattenmålet 5 dagar"
+  },
+  {
+   "id": "hydro30",
+   "cat": "health",
+   "icon": "🏞️",
+   "name": "Källan",
+   "req": "Nå vattenmålet 30 dagar"
+  },
+  {
+   "id": "elec7",
+   "cat": "health",
+   "icon": "🔋",
+   "name": "Balans",
+   "req": "Logga elektrolyter 7 dagar i rad"
+  },
+  {
+   "id": "journal5",
+   "cat": "health",
+   "icon": "📓",
+   "name": "Krönikören",
+   "req": "5 journalanteckningar"
+  },
+  {
+   "id": "journal30",
+   "cat": "health",
+   "icon": "📚",
+   "name": "Författaren",
+   "req": "30 journalanteckningar"
+  },
+  {
+   "id": "wave10",
+   "cat": "health",
+   "icon": "🏄",
+   "name": "Vågsurfaren",
+   "req": "Rid ut 10 hungervågor"
+  },
+  {
+   "id": "wave_calm",
+   "cat": "health",
+   "icon": "🧘",
+   "name": "Lugnet",
+   "req": "En hungervåg som gick över på under 10 minuter"
+  },
+  {
+   "id": "weightlog",
+   "cat": "health",
+   "icon": "📊",
+   "name": "Spåraren",
+   "req": "Logga din vikt 3 gånger"
+  },
+  {
+   "id": "kg5",
+   "cat": "health",
+   "icon": "⚖️",
+   "name": "Fem kilo",
+   "req": "5 kg lättare än din högsta vikt senaste året"
+  },
+  {
+   "id": "garmin",
+   "cat": "health",
+   "icon": "⌚",
+   "name": "Uppkopplad",
+   "req": "Koppla en klocka till appen"
+  }
+ ],
+ "waveTips": [
+  "Hungern kommer i vågor — den toppar och klingar sedan av.",
+  "Drick ett stort glas vatten, gärna med en nypa salt.",
+  "Sötsug och hunger är inte samma sak. Fråga dig vad kroppen faktiskt vill ha.",
+  "Gå en kort promenad eller byt rum — det bryter tankemönstret.",
+  "Svart kaffe eller te kan dämpa hungern en stund.",
+  "Du har klarat vågor förut. Den här passerar också."
+ ],
+ "waveActions": [
+  {
+   "id": "water",
+   "label": "💧 Drack vatten",
+   "intake": "water"
+  },
+  {
+   "id": "salt",
+   "label": "🧂 Tog salt",
+   "intake": "salt"
+  },
+  {
+   "id": "coffee",
+   "label": "☕ Kaffe / te"
+  },
+  {
+   "id": "walk",
+   "label": "🚶 Rörde på mig"
+  }
+ ],
+ "tips": [
+  [
+   "🧂",
+   "Salt (Natrium)",
+   "Under fasta minskar insulinnivåerna och njurarna utsöndrar mer natrium. Lägg lite havssalt i vatten för att hålla elektrolytbalansen."
+  ],
+  [
+   "🥦",
+   "Kalium",
+   "Kalium är viktigt för hjärtfunktion och muskler. Buljongtärningar kan ge naturligt kalium under fastande."
+  ],
+  [
+   "💊",
+   "Magnesium",
+   "Magnesium stöder nervsystemet och minskar kramper. Magnesiumglycinat är skonsamt för magen under fasta."
+  ],
+  [
+   "💧",
+   "Vatten",
+   "Drick minst 2–3 liter vatten per dag under fasta. Mer vatten behövs om du rör dig eller svettas."
+  ],
+  [
+   "😴",
+   "Vila och sömn",
+   "Under längre fastor minskar energinivåerna. Prioritera sömn och undvik intensiv träning de första 48 timmarna."
+  ],
+  [
+   "🚶",
+   "Rörelse",
+   "Lätt promenad hjälper mot hunger och förbättrar ketonproduktion. Undvik tung styrketräning under vattenfasta."
+  ],
+  [
+   "☕",
+   "Kaffe & te",
+   "Svart kaffe och te utan tillsatser bryter inte fastan. Koffein kan faktiskt öka ketonproduktionen och minska hunger."
+  ],
+  [
+   "🌡️",
+   "Temperatur",
+   "Känsla av kyla är vanligt under fasta då ämnesomsättningen sänks. Ta på dig extra kläder och drick varma drycker."
+  ]
+ ],
+ "disclaimer": "Den här appen ger inte medicinska råd eller diagnoser. Kontakta alltid vården vid allvarliga symtom som hjärtklappning, svimning, kraftig yrsel eller bröstsmärtor. Fasta är inte lämpligt för alla – rådfråga läkare om du är gravid, ammar, har diabetes, en ätstörning eller tar läkemedel."
+}

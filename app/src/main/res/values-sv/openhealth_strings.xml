@@ -78,7 +78,7 @@
     <string name="oh_bone">Benmassa</string>
     <string name="oh_scale_coming">Fett, muskler, vatten och ben visas här när din Huawei CH100-våg är kopplad.</string>
     <string name="oh_recent_weights">Senaste vägningar</string>
-    <string name="pulse_onboard_title">Välkommen till OpenHealth</string>
+    <string name="pulse_onboard_title">Välkommen till Void OpenHealth</string>
     <string name="pulse_onboard_tagline">Klocka, våg och fasta i en app – och allt stannar i telefonen.</string>
     <string name="pulse_onboard_p1_title">Privat från början</string>
     <string name="pulse_onboard_p1_body">Inget moln, inget konto. Din hälsodata lämnar aldrig telefonen.</string>
@@ -98,7 +98,8 @@
     <string name="pulse_onboard_theme_dark">Mörkt</string>
     <string name="pulse_onboard_theme_system">System</string>
     <string name="pulse_onboard_permissions_title">Behörigheter</string>
-    <string name="pulse_onboard_permissions_body">OpenHealth behöver Bluetooth för att prata med klockan och vågen, och notisåtkomst för att skicka notiser till klockan. Inget lämnar telefonen.</string>
+    <string name="pulse_onboard_permissions_body">Void OpenHealth behöver Bluetooth för att prata med klockan och vågen, och notisåtkomst för att skicka notiser till klockan. Inget lämnar telefonen.</string>
     <string name="pulse_onboard_permissions_review">Gå igenom behörigheter</string>
     <string name="pulse_onboard_start_title">Allt klart</string>
+    <string name="pulse_drawer_subtitle">Privat hälsa i din telefon</string>
 </resources>

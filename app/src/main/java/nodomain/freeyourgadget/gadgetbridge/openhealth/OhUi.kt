@@ -44,6 +44,23 @@ object Oh {
     fun red(ctx: Context) = col(ctx, R.color.pulse_ring_hr)
     fun blue(ctx: Context) = col(ctx, R.color.pulse_neon_cyan)
     fun purple(ctx: Context) = col(ctx, R.color.pulse_purple)
+    val VOID_CYAN = 0xFF00D4FF.toInt()
+    val VOID_BLUE = 0xFF4488FF.toInt()
+    val VOID_PURPLE = 0xFF9944FF.toInt()
+    val voidGradient get() = intArrayOf(VOID_CYAN, VOID_BLUE, VOID_PURPLE, VOID_CYAN)
+
+    /** Root for a tab: fixed header on top, scrolling body below (so nothing slides under the toolbar). */
+    fun screen(ctx: Context, header: View, body: LinearLayout): LinearLayout = vbox(ctx).apply {
+        setBackgroundColor(bg(ctx))
+        val p = dp(ctx, 20)
+        header.setPadding(p, dp(ctx, 8), p, dp(ctx, 10))
+        addView(header, lp())
+        addView(android.widget.ScrollView(ctx).apply {
+            isFillViewport = true
+            body.setPadding(p, dp(ctx, 4), p, dp(ctx, 28))
+            addView(body)
+        }, lp(h = 0, weight = 1f))
+    }
 
     val heading: Typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
     val medium: Typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
@@ -148,13 +165,25 @@ class OhRingView(ctx: Context, private val strokeDp: Float = 12f) : View(ctx) {
         style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeWidth = Oh.dpf(ctx, strokeDp)
     }
     private val box = RectF()
+    /** Optional sweep gradient along the arc (VOID cyan → purple). */
+    var gradient: IntArray? = null
+        set(v) { field = v; invalidate() }
 
     override fun onDraw(c: Canvas) {
         val half = arc.strokeWidth / 2f
         box.set(half, half, width - half, height - half)
         c.drawArc(box, 0f, 360f, false, track)
         if (progress > 0f) {
-            arc.color = color
+            val g = gradient
+            if (g != null && g.size >= 2) {
+                val sg = android.graphics.SweepGradient(width / 2f, height / 2f, g, null)
+                val m = android.graphics.Matrix(); m.setRotate(-90f, width / 2f, height / 2f)
+                sg.setLocalMatrix(m)
+                arc.shader = sg
+            } else {
+                arc.shader = null
+                arc.color = color
+            }
             c.drawArc(box, -90f, 360f * progress, false, arc)
         }
     }

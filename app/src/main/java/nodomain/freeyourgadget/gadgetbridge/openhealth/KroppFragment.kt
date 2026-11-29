@@ -16,7 +16,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
@@ -28,6 +27,7 @@ import java.util.Locale
 /** OpenHealth "Kropp": weight trend and body composition (scale or manual). */
 class KroppFragment : Fragment() {
     private lateinit var content: LinearLayout
+    private lateinit var header: LinearLayout
     private var snap = OhSnapshot()
 
     private val receiver = object : BroadcastReceiver() {
@@ -36,15 +36,9 @@ class KroppFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
         val ctx = requireContext()
-        content = Oh.vbox(ctx, 14).apply {
-            val p = Oh.dp(ctx, 20)
-            setPadding(p, Oh.dp(ctx, 12), p, Oh.dp(ctx, 28))
-        }
-        return ScrollView(ctx).apply {
-            setBackgroundColor(Oh.bg(ctx))
-            isFillViewport = true
-            addView(content)
-        }
+        content = Oh.vbox(ctx, 14)
+        header = Oh.hbox(ctx, 12)
+        return Oh.screen(ctx, header, content)
     }
 
     override fun onResume() {
@@ -71,7 +65,8 @@ class KroppFragment : Fragment() {
         content.removeAllViews()
 
         val last = snap.latestWeight
-        content.addView(Oh.hbox(ctx, 12).apply {
+        header.removeAllViews()
+        header.apply {
             addView(Oh.vbox(ctx, 2).apply {
                 addView(Oh.big(ctx, getString(R.string.oh_tab_kropp), 26f))
                 addView(Oh.label(ctx, if (last != null)
@@ -80,7 +75,7 @@ class KroppFragment : Fragment() {
                     else getString(R.string.oh_no_weight), 12f))
             }, Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             addView(Oh.button(ctx, getString(R.string.oh_add_weight), true) { askWeight(ctx) })
-        })
+        }
 
         // Weight + trend
         val card = Oh.card(ctx, padDp = 18, radiusDp = 24, gapDp = 10)

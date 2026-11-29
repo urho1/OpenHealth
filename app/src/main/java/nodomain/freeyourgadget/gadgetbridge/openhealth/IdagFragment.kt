@@ -16,7 +16,6 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import androidx.fragment.app.Fragment
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
 import nodomain.freeyourgadget.gadgetbridge.GBApplication
@@ -34,6 +33,7 @@ import java.util.Locale
 /** OpenHealth "Idag": Dagsform plus the day's most useful numbers in one place. */
 class IdagFragment : Fragment() {
     private lateinit var content: LinearLayout
+    private lateinit var header: LinearLayout
     private var snap = OhSnapshot()
 
     private val receiver = object : BroadcastReceiver() {
@@ -42,15 +42,9 @@ class IdagFragment : Fragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, saved: Bundle?): View {
         val ctx = requireContext()
-        content = Oh.vbox(ctx, 14).apply {
-            val p = Oh.dp(ctx, 20)
-            setPadding(p, Oh.dp(ctx, 12), p, Oh.dp(ctx, 28))
-        }
-        return ScrollView(ctx).apply {
-            setBackgroundColor(Oh.bg(ctx))
-            isFillViewport = true
-            addView(content)
-        }
+        content = Oh.vbox(ctx, 14)
+        header = Oh.vbox(ctx, 2)
+        return Oh.screen(ctx, header, content)
     }
 
     override fun onResume() {
@@ -100,10 +94,9 @@ class IdagFragment : Fragment() {
         }
         val date = SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date())
             .replaceFirstChar { it.titlecase(Locale.getDefault()) }
-        content.addView(Oh.vbox(ctx, 2).apply {
-            addView(Oh.label(ctx, date, 13f))
-            addView(Oh.big(ctx, getString(greet), 26f))
-        })
+        header.removeAllViews()
+        header.addView(Oh.label(ctx, date, 13f))
+        header.addView(Oh.big(ctx, getString(greet), 26f))
 
         if (!snap.hasDevice) {
             content.addView(Oh.card(ctx, gapDp = 10).apply {
@@ -186,7 +179,7 @@ class IdagFragment : Fragment() {
         val fasta = FastaStore(requireContext())
         if (fasta.isRunning) {
             val hours = ((System.currentTimeMillis() - fasta.start) / 3600_000L).toInt()
-            parts += if (fasta.mode.isDiet) getString(R.string.oh_explain_diet, fastName(fasta.mode))
+            parts += if (fasta.mode.isDiet) getString(R.string.oh_explain_diet, fasta.mode.name)
                      else getString(R.string.oh_explain_fast, hours)
         }
         return if (parts.isEmpty()) getString(R.string.oh_form_none_body) else parts.joinToString(" ")
@@ -207,17 +200,19 @@ class IdagFragment : Fragment() {
             return tile(ctx, getString(R.string.oh_tab_fasta), getString(R.string.oh_fast_none_short), null,
                 getString(R.string.oh_fast_start_hint)) { openTab(4) }
         }
-        val elapsed = System.currentTimeMillis() - f.start
-        return if (f.mode.isDiet) {
+        val m = f.mode
+        val elapsed = f.elapsedMs
+        val goal = f.goalHours * 3600_000L
+        return if (m.isDiet) {
             val day = (elapsed / 86_400_000L).toInt() + 1
-            tile(ctx, fastName(f.mode), getString(R.string.oh_day_n, day),
-                OhSegBar(ctx).apply { progress(day / f.mode.goalDays.toFloat(), Oh.orange(ctx)) },
-                getString(R.string.oh_goal_days, f.mode.goalDays)) { openTab(4) }
+            val goalDays = maxOf(1, f.goalHours / 24)
+            tile(ctx, "${m.emoji} ${m.name}", getString(R.string.oh_day_n, day),
+                OhSegBar(ctx).apply { progress(elapsed / goal.toFloat(), Oh.VOID_CYAN) },
+                getString(R.string.oh_goal_days, goalDays)) { openTab(4) }
         } else {
-            val goal = f.mode.goalHours * 3600_000L
             val left = goal - elapsed
-            tile(ctx, getString(R.string.oh_tab_fasta) + " · " + fastName(f.mode), clock(elapsed),
-                OhSegBar(ctx).apply { progress(elapsed / goal.toFloat(), Oh.orange(ctx)) },
+            tile(ctx, "${m.emoji} ${m.name}", clock(elapsed),
+                OhSegBar(ctx).apply { progress(elapsed / goal.toFloat(), Oh.VOID_CYAN) },
                 if (left > 0) getString(R.string.oh_left, hm((left / 60_000L).toInt())) else getString(R.string.oh_goal_reached)
             ) { openTab(4) }
         }
@@ -282,8 +277,6 @@ class IdagFragment : Fragment() {
         return card
     }
 
-    private fun fastName(m: FastMode) = OhText.fastName(requireContext(), m)
-
     companion object {
         fun hm(min: Int): String = if (min >= 60) "${min / 60} h ${min % 60}" else "$min min"
         fun clock(ms: Long): String {
@@ -298,16 +291,4 @@ class IdagFragment : Fragment() {
             return android.graphics.Color.rgb(r, g, b)
         }
     }
-}
-
-object OhText {
-    fun fastName(ctx: Context, m: FastMode): String = ctx.getString(when (m) {
-        FastMode.F16_8 -> R.string.oh_mode_16_8
-        FastMode.F18_6 -> R.string.oh_mode_18_6
-        FastMode.F20_4 -> R.string.oh_mode_20_4
-        FastMode.OMAD -> R.string.oh_mode_omad
-        FastMode.WATER -> R.string.oh_mode_water
-        FastMode.LCHF -> R.string.oh_mode_lchf
-        FastMode.EGG -> R.string.oh_mode_egg
-    })
 }
