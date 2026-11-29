@@ -55,7 +55,7 @@ object Oh {
         val p = dp(ctx, 20)
         header.setPadding(p, dp(ctx, 8), p, dp(ctx, 10))
         addView(header, lp())
-        addView(android.widget.ScrollView(ctx).apply {
+        addView(androidx.core.widget.NestedScrollView(ctx).apply {
             isFillViewport = true
             body.setPadding(p, dp(ctx, 4), p, dp(ctx, 28))
             addView(body)

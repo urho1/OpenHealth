@@ -60,6 +60,32 @@ public class PulseRefreshLayout extends SwipeRefreshLayout {
         return null;
     }
 
+    /**
+     * Void OpenHealth: the content is a ViewPager2 whose pages hold their own scroll views.
+     * SwipeRefreshLayout only asks the pager (which never scrolls vertically), so pulling
+     * down always started a sync instead of scrolling up. Ask the visible page's scrollers too.
+     */
+    @Override
+    public boolean canChildScrollUp() {
+        if (super.canChildScrollUp()) return true;
+        final View c = content();
+        return c != null && visibleChildCanScrollUp(c);
+    }
+
+    private static final android.graphics.Rect TMP = new android.graphics.Rect();
+
+    private static boolean visibleChildCanScrollUp(final View v) {
+        if (v.getVisibility() != VISIBLE || !v.getGlobalVisibleRect(TMP)) return false;
+        if (v.canScrollVertically(-1)) return true;
+        if (v instanceof android.view.ViewGroup) {
+            final android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                if (visibleChildCanScrollUp(g.getChildAt(i))) return true;
+            }
+        }
+        return false;
+    }
+
     @Override
     public boolean onInterceptTouchEvent(final MotionEvent ev) {
         if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
