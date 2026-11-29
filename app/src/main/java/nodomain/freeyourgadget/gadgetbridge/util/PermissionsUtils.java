@@ -222,9 +222,48 @@ public class PermissionsUtils {
             showDisplayOverOthersPermissionsDialog(activity);
         } else if (permission.equals(Manifest.permission.ACCESS_BACKGROUND_LOCATION) && (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)) {
             showBackgroundLocationPermissionsDialog(activity);
+        } else if (isRestrictedForSideload(permission)
+                && !ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
+                && activity.getSharedPreferences("openhealth_perm", Context.MODE_PRIVATE).getBoolean("asked_" + permission, false)) {
+            // Void OpenHealth: Android blocks SMS/call-log permissions for apps installed from a file
+            // until "Allow restricted settings" is turned on, and then silently ignores the request.
+            showRestrictedSettingsDialog(activity);
         } else {
+            activity.getSharedPreferences("openhealth_perm", Context.MODE_PRIVATE).edit()
+                    .putBoolean("asked_" + permission, true).apply();
             ActivityCompat.requestPermissions(activity, new String[]{permission}, 0);
         }
+    }
+
+    private static boolean isRestrictedForSideload(final String permission) {
+        return permission.equals(Manifest.permission.SEND_SMS) || permission.equals(Manifest.permission.RECEIVE_SMS)
+                || permission.equals(Manifest.permission.READ_CALL_LOG) || permission.equals(Manifest.permission.PROCESS_OUTGOING_CALLS);
+    }
+
+    private static void showRestrictedSettingsDialog(final Activity activity) {
+        final boolean sv = java.util.Locale.getDefault().getLanguage().equals("sv");
+        new MaterialAlertDialogBuilder(activity)
+                .setTitle(sv ? "Spärrad av Android" : "Blocked by Android")
+                .setMessage(sv
+                        ? "Android spärrar SMS- och samtalsbehörigheter för appar som installerats från en fil.\n\n1. Tryck på Öppna appinfo.\n2. Tryck på ⋮ uppe till höger och välj \"Tillåt begränsade inställningar\".\n3. Kom tillbaka och tryck Allow igen."
+                        : "Android blocks SMS and call permissions for apps installed from a file.\n\n1. Tap Open app info.\n2. Tap ⋮ in the top right and choose \"Allow restricted settings\".\n3. Come back and tap Allow again.")
+                .setPositiveButton(sv ? "Öppna appinfo" : "Open app info", (d, w) -> {
+                    final Intent i = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.fromParts("package", activity.getPackageName(), null));
+                    activity.startActivity(i);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Void OpenHealth: only the permissions the app cannot work without (used to decide whether to nag). */
+    public static boolean checkEssentialPermissions(final Activity activity) {
+        for (PermissionDetails permission : getRequiredPermissionsList(activity)) {
+            if (permission.required() && !checkPermission(activity, permission.permission())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public record PermissionDetails(String permission,

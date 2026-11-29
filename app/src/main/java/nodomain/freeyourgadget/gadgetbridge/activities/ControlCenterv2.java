@@ -403,7 +403,7 @@ public class ControlCenterv2 extends AppCompatActivity
         boolean firstRun = prefs.getBoolean("first_run", true);
         if (!firstRun) {
             pesterWithPermissions = prefs.getBoolean("permission_pestering", true);
-            if (pesterWithPermissions && !PermissionsUtils.checkAllPermissions(this)) {
+            if (pesterWithPermissions && !PermissionsUtils.checkEssentialPermissions(this)) {
                 Intent permissionsIntent = new Intent(this, PermissionsActivity.class);
                 permissionsIntent.putExtra(PermissionsActivity.ARG_SHOW_DO_NOT_ASK_BUTTON, true);
                 startActivity(permissionsIntent);
