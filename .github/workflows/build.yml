@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,3 +25,14 @@ jobs:
         with:
           name: OpenHealth-apk
           path: app/build/outputs/apk/mainline/debug/*.apk
+      - name: Döp om APK
+        run: cp app/build/outputs/apk/mainline/debug/*.apk OpenHealth.apk
+      - name: Lägg upp som "senaste" nedladdning
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: senaste
+          name: OpenHealth – senaste testversion
+          prerelease: false
+          make_latest: true
+          body: "Senaste testbygget av OpenHealth. Ladda ner OpenHealth.apk nedan och installera."
+          files: OpenHealth.apk
