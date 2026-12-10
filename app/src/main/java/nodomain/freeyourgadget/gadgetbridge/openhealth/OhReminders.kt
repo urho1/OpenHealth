@@ -154,12 +154,13 @@ object OhReminders {
         try {
             ensureChannel(ctx)
             all(ctx).forEach { schedule(ctx, it) }
+            OhFastAlerts.reschedule(ctx)
         } catch (e: Exception) {
             LOG.warn("OpenHealth: could not schedule reminders", e)
         }
     }
 
-    private fun ensureChannel(ctx: Context) {
+    fun ensureChannel(ctx: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (nm.getNotificationChannel(CHANNEL) != null) return
@@ -199,7 +200,13 @@ object OhReminders {
 
 class OhReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val id = intent.getIntExtra("reminder_id", -1)
-        if (id >= 0) OhReminders.fire(context, id)
+        when (intent.action) {
+            OhFastAlerts.ACTION_MS -> OhFastAlerts.fireMilestone(context, intent.getLongExtra("start", 0L), intent.getIntExtra("pct", 0))
+            OhFastAlerts.ACTION_AFTER -> OhFastAlerts.fireAfter(context)
+            else -> {
+                val id = intent.getIntExtra("reminder_id", -1)
+                if (id >= 0) OhReminders.fire(context, id)
+            }
+        }
     }
 }

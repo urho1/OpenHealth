@@ -310,6 +310,7 @@ public class GBApplication extends Application {
         // Void OpenHealth: (re)arm reminder notifications, also after reboot and updates
         if (!GBEnvironment.env().isTest()) {
             nodomain.freeyourgadget.gadgetbridge.openhealth.OhReminders.rescheduleAll(context);
+            nodomain.freeyourgadget.gadgetbridge.openhealth.OhSleep.registerSyncListener(context);
             // one-time: move to VOID cyan as the default accent
             if (!prefs.getBoolean("oh_void_accent_v1", false)) {
                 if ("mint".equals(prefs.getString("pulse_accent", "mint"))) {

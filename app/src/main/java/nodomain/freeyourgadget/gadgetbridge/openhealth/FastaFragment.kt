@@ -67,7 +67,18 @@ class FastaFragment : Fragment() {
         return Oh.screen(ctx, header, body)
     }
 
-    override fun onResume() { super.onResume(); renderAll(); handler.postDelayed(tick, 30_000L) }
+    override fun onResume() {
+        super.onResume()
+        renderAll()
+        handler.postDelayed(tick, 30_000L)
+        // Opened from a fasting notification: go straight to a new journal entry
+        val i = activity?.intent
+        if (i?.getStringExtra(OhFastAlerts.EXTRA_ACTION) == "journal") {
+            i.removeExtra(OhFastAlerts.EXTRA_ACTION)
+            section = 1; renderAll()
+            openJournalEditor(requireContext())
+        }
+    }
     override fun onPause() { super.onPause(); handler.removeCallbacks(tick) }
 
     private fun renderAll() { renderSeg(); renderBody() }
@@ -140,6 +151,7 @@ class FastaFragment : Fragment() {
             body.addView(refeedCard(ctx, c.refeedFor(maxOf(store.elapsedHours, goal.toFloat()), m)))
         }
         body.addView(intakeCard(ctx))
+        body.addView(alertsCard(ctx))
         body.addView(OhReminderUi.card(ctx) { renderBody() })
         statsCard(ctx)?.let { body.addView(it) }
         body.addView(Oh.label(ctx, "⚠️ " + c.disclaimer, 11f))
@@ -320,6 +332,37 @@ class FastaFragment : Fragment() {
             addView(Oh.pill(ctx, "−", false) { minus(); renderBody() }.apply { minWidth = Oh.dp(ctx, 44); contentDescription = "Minska $name" })
             addView(Oh.pill(ctx, "+", false) { plus(); renderBody(); checkAch(ctx) }.apply { minWidth = Oh.dp(ctx, 44); contentDescription = "Öka $name" })
         }
+
+    /** Choose which fasting notifications to get. */
+    private fun alertsCard(ctx: Context): View {
+        val card = Oh.card(ctx, padDp = 14, gapDp = 8)
+        card.addView(Oh.label(ctx, "🔔 AVISERINGAR UNDER FASTAN", 11f, Oh.dim(ctx), Oh.medium))
+        val ms = OhFastAlerts.milestones(ctx)
+        card.addView(Oh.hbox(ctx, 6).apply {
+            OhFastAlerts.ALL.forEach { p ->
+                addView(Oh.pill(ctx, "$p %", p in ms) {
+                    OhFastAlerts.setMilestones(ctx, if (p in ms) ms - p else ms + p); renderBody()
+                }.apply { setPadding(0, 0, 0, 0); contentDescription = "Avisering vid $p procent" },
+                    Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            }
+        }, Oh.lp())
+        val ask = OhFastAlerts.askJournal(ctx)
+        card.addView(Oh.hbox(ctx, 8).apply {
+            addView(Oh.label(ctx, "Fråga hur jag mår (öppnar journalen)", 13f), Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(Oh.pill(ctx, if (ask) "På" else "Av", ask) { OhFastAlerts.setAskJournal(ctx, !ask); renderBody() }.apply { minWidth = Oh.dp(ctx, 56) })
+        })
+        card.addView(Oh.label(ctx, "Efter fastan: fråga hur jag mår", 13f))
+        val after = OhFastAlerts.afterHours(ctx)
+        card.addView(Oh.hbox(ctx, 6).apply {
+            listOf(0 to "Av", 1 to "1 h", 2 to "2 h", 4 to "4 h", 8 to "8 h").forEach { (h, n) ->
+                addView(Oh.pill(ctx, n, h == after) { OhFastAlerts.setAfterHours(ctx, h); renderBody() }.apply { setPadding(0, 0, 0, 0) },
+                    Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            }
+        }, Oh.lp())
+        card.addView(Oh.label(ctx, if (ms.isEmpty()) "Inga aviseringar under fastan." else
+            "Du får en avisering vid " + ms.sorted().joinToString(", ") { "$it %" } + " av målet.", 12f))
+        return card
+    }
 
     private fun statsCard(ctx: Context): View? {
         val recs = store.records()

@@ -77,7 +77,10 @@ class FastaStore(private val ctx: Context) {
     val mode: VoidMode get() = content.mode(modeId)
 
     fun goalFor(m: VoidMode): Int = p.getInt("goal_" + m.id, m.goal).coerceIn(m.min, m.max)
-    fun setGoal(m: VoidMode, h: Int) = p.edit().putInt("goal_" + m.id, h.coerceIn(m.min, m.max)).apply()
+    fun setGoal(m: VoidMode, h: Int) {
+        p.edit().putInt("goal_" + m.id, h.coerceIn(m.min, m.max)).commit()
+        OhFastAlerts.reschedule(ctx)
+    }
     val goalHours: Int get() = goalFor(mode)
 
     /** Start of the running fast or diet period, or 0 when none is running. */
@@ -89,7 +92,10 @@ class FastaStore(private val ctx: Context) {
     val elapsedMs get() = if (isRunning) System.currentTimeMillis() - start else 0L
     val elapsedHours get() = elapsedMs / 3_600_000f
 
-    fun begin(at: Long = System.currentTimeMillis()) { start = at }
+    fun begin(at: Long = System.currentTimeMillis()) {
+        p.edit().putLong("start", at).commit()
+        OhFastAlerts.reschedule(ctx)
+    }
 
     fun finish(at: Long = System.currentTimeMillis()): FastRecord? {
         if (!isRunning) return null
@@ -98,7 +104,8 @@ class FastaStore(private val ctx: Context) {
         val arr = json("records")
         arr.put(JSONObject().put("mode", rec.mode).put("start", rec.start).put("end", rec.end)
             .put("goal", rec.goalHours).put("completed", rec.completed))
-        p.edit().putString("records", tail(arr, 1000).toString()).putLong("start", 0L).apply()
+        p.edit().putString("records", tail(arr, 1000).toString()).putLong("start", 0L).commit()
+        OhFastAlerts.onFinished(ctx, at)
         return rec
     }
 

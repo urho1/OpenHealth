@@ -65,6 +65,12 @@ class IdagFragment : Fragment() {
             if (!isAdded) return@load
             snap = s
             render()
+            // Opened from the morning notification: ask for the rating right away
+            val i = activity?.intent
+            if (i?.getStringExtra(OhFastAlerts.EXTRA_ACTION) == "sleep_rate") {
+                i.removeExtra(OhFastAlerts.EXTRA_ACTION)
+                OhSleep.rateDialog(requireContext(), snap, null) { render() }
+            }
         }
     }
 
@@ -121,6 +127,8 @@ class IdagFragment : Fragment() {
             })
         }
         content.addView(grid)
+
+        content.addView(OhSleep.card(ctx, snap) { render() })
 
         content.addView(activityCard(ctx))
 
