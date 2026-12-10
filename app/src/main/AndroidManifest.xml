@@ -706,6 +706,11 @@
             </intent-filter>
         </receiver>
 
+        <!-- Void OpenHealth: reminder notifications -->
+        <receiver
+            android:name=".openhealth.OhReminderReceiver"
+            android:exported="false" />
+
         <receiver
             android:name=".externalevents.AutoStartReceiver"
             android:permission="android.permission.RECEIVE_BOOT_COMPLETED"

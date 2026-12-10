@@ -62,7 +62,9 @@ object Oh {
         }, lp(h = 0, weight = 1f))
     }
 
-    val heading: Typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
+    val heading: Typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+    /** VOID shows numbers in monospace. */
+    val mono: Typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
     val medium: Typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
 
     fun vbox(ctx: Context, gapDp: Int = 0): LinearLayout = LinearLayout(ctx).apply {
@@ -108,8 +110,9 @@ object Oh {
         setLineSpacing(0f, 1.2f)
     }
 
+    /** Large text: numbers in VOID's monospace, words in its serif display face. */
     fun big(ctx: Context, s: CharSequence, sizeSp: Float = 26f): TextView =
-        label(ctx, s, sizeSp, text(ctx), heading)
+        label(ctx, s, sizeSp, text(ctx), if (s.any { it.isDigit() }) mono else heading)
 
     fun pill(ctx: Context, s: CharSequence, selected: Boolean, onClick: () -> Unit): TextView =
         label(ctx, s, 14f, if (selected) text(ctx) else dim(ctx), medium).apply {

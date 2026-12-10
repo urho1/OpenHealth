@@ -2,22 +2,22 @@
 <!-- Pulse: dark-mode palette (the original Pulse look). values/colors.xml holds the
      light-mode variants; AppCompat night mode (driven by the theme pref) picks between them. -->
 <resources>
-    <color name="pulse_bg">#0C0F0E</color>
-    <color name="pulse_card">#141917</color>
-    <color name="pulse_card_alt">#1A211E</color>
-    <color name="pulse_neon">#5FD9A1</color>
-    <color name="pulse_neon_cyan">#6BB8F2</color>
-    <color name="pulse_ring_steps">#5FD9A1</color>
-    <color name="pulse_ring_hr">#F07A7A</color>
-    <color name="pulse_ring_cal">#F2A65A</color>
-    <color name="pulse_purple">#8E9BF7</color>
-    <color name="pulse_mint">#5FD9A1</color>
-    <color name="pulse_text">#EDF1EE</color>
-    <color name="pulse_text_dim">#9AA6A0</color>
+    <color name="pulse_bg">#050810</color>
+    <color name="pulse_card">#0D1525</color>
+    <color name="pulse_card_alt">#14203A</color>
+    <color name="pulse_neon">#00D4FF</color>
+    <color name="pulse_neon_cyan">#00D4FF</color>
+    <color name="pulse_ring_steps">#00D4FF</color>
+    <color name="pulse_ring_hr">#FF4466</color>
+    <color name="pulse_ring_cal">#FF8844</color>
+    <color name="pulse_purple">#9944FF</color>
+    <color name="pulse_mint">#00FF88</color>
+    <color name="pulse_text">#E8EEF8</color>
+    <color name="pulse_text_dim">#9DACC8</color>
     <!-- Pulse accent choices (dark-mode, vibrant) -->
-    <color name="accent_blue">#6BB8F2</color>
-    <color name="accent_violet">#A99BF5</color>
-    <color name="accent_coral">#F07A7A</color>
-    <color name="accent_mint">#5FD9A1</color>
-    <color name="accent_pink">#F28CC4</color>
+    <color name="accent_blue">#00D4FF</color>
+    <color name="accent_violet">#B07AFF</color>
+    <color name="accent_coral">#FF4466</color>
+    <color name="accent_mint">#00FF88</color>
+    <color name="accent_pink">#FF7EB6</color>
 </resources>

@@ -306,6 +306,18 @@ public class GBApplication extends Application {
         if (!GBEnvironment.env().isTest()) {
             PeriodicEndurainTokenRefresher.INSTANCE.scheduleNextExecution(context);
         }
+
+        // Void OpenHealth: (re)arm reminder notifications, also after reboot and updates
+        if (!GBEnvironment.env().isTest()) {
+            nodomain.freeyourgadget.gadgetbridge.openhealth.OhReminders.rescheduleAll(context);
+            // one-time: move to VOID cyan as the default accent
+            if (!prefs.getBoolean("oh_void_accent_v1", false)) {
+                if ("mint".equals(prefs.getString("pulse_accent", "mint"))) {
+                    prefs.getPreferences().edit().putString("pulse_accent", "blue").apply();
+                }
+                prefs.getPreferences().edit().putBoolean("oh_void_accent_v1", true).apply();
+            }
+        }
     }
 
     private void startNotificationCollectorMonitorService() {

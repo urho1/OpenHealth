@@ -105,6 +105,8 @@ class KroppFragment : Fragment() {
             addView(Oh.label(ctx, getString(R.string.oh_scale_coming), 12f))
         })
 
+        content.addView(OhReminderUi.card(ctx) { render() })
+
         // Recent weigh-ins
         val recent = snap.weights.takeLast(7).reversed()
         if (recent.isNotEmpty()) {

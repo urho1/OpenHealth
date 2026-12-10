@@ -140,6 +140,7 @@ class FastaFragment : Fragment() {
             body.addView(refeedCard(ctx, c.refeedFor(maxOf(store.elapsedHours, goal.toFloat()), m)))
         }
         body.addView(intakeCard(ctx))
+        body.addView(OhReminderUi.card(ctx) { renderBody() })
         statsCard(ctx)?.let { body.addView(it) }
         body.addView(Oh.label(ctx, "⚠️ " + c.disclaimer, 11f))
     }

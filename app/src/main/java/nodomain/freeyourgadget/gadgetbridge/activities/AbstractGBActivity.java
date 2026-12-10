@@ -119,7 +119,7 @@ public abstract class AbstractGBActivity extends AppCompatActivity implements GB
         }
         // Pulse: overlay the user's chosen accent onto whichever theme was selected.
         if (activity instanceof android.content.Context) {
-            final String accent = GBApplication.getPrefs().getString("pulse_accent", "mint");
+            final String accent = GBApplication.getPrefs().getString("pulse_accent", "blue");
             final int overlay;
             switch (accent) {
                 case "violet": overlay = R.style.PulseAccentViolet; break;

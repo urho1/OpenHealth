@@ -138,7 +138,7 @@ class IdagFragment : Fragment() {
         val card = Oh.card(ctx, padDp = 18, radiusDp = 24, gapDp = 0)
         val row = Oh.hbox(ctx, 16)
         val ringBox = FrameLayout(ctx)
-        val ring = OhRingView(ctx, 11f).apply { progress = (score ?: 0) / 100f }
+        val ring = OhRingView(ctx, 11f).apply { progress = (score ?: 0) / 100f; gradient = Oh.voidGradient }
         ringBox.addView(ring, FrameLayout.LayoutParams(Oh.dp(ctx, 112), Oh.dp(ctx, 112)))
         ringBox.addView(Oh.vbox(ctx).apply {
             gravity = Gravity.CENTER
