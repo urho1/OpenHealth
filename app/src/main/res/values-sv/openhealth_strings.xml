@@ -102,4 +102,8 @@
     <string name="pulse_onboard_permissions_review">Gå igenom behörigheter</string>
     <string name="pulse_onboard_start_title">Allt klart</string>
     <string name="pulse_drawer_subtitle">Privat hälsa i din telefon</string>
+    <string name="notification_channel_scan_service_name">Håller kontakt med klockan</string>
+    <string name="scan_not_scanning">Ingen sökning pågår</string>
+    <string name="scan_scanning_single_device">Letar efter klockan</string>
+    <string name="scan_scanning_all_devices">Letar efter enheter</string>
 </resources>

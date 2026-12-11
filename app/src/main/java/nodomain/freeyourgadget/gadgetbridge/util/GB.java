@@ -74,7 +74,7 @@ public class GB {
 
     public static final String NOTIFICATION_CHANNEL_ID = "gadgetbridge";
     public static final String NOTIFICATION_CHANNEL_ID_CONNECTION_STATUS = "gadgetbridge connection status";
-    public static final String NOTIFICATION_CHANNEL_ID_SCAN_SERVICE = "gadgetbridge_scan_service";
+    public static final String NOTIFICATION_CHANNEL_ID_SCAN_SERVICE = "openhealth_scan_quiet";
     public static final String NOTIFICATION_CHANNEL_HIGH_PRIORITY_ID = "gadgetbridge_high_priority";
     public static final String NOTIFICATION_CHANNEL_ID_TRANSFER = "gadgetbridge transfer";
     public static final String NOTIFICATION_CHANNEL_ID_EXPORT = "gadgetbridge export";
@@ -136,8 +136,11 @@ public class GB {
             NotificationChannel channelScanService = new NotificationChannel(
                     NOTIFICATION_CHANNEL_ID_SCAN_SERVICE,
                     context.getString(R.string.notification_channel_scan_service_name),
-                    NotificationManager.IMPORTANCE_LOW);
+                    NotificationManager.IMPORTANCE_MIN);
+            channelScanService.setShowBadge(false);
             notificationManager.createNotificationChannel(channelScanService);
+            // Void OpenHealth: replaced by the quiet channel above
+            notificationManager.deleteNotificationChannel("gadgetbridge_scan_service");
 
             NotificationChannel channelHighPriority = new NotificationChannel(
                     NOTIFICATION_CHANNEL_HIGH_PRIORITY_ID,

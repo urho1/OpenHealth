@@ -225,6 +225,13 @@ public class BLEScanService extends Service {
                 .setContentTitle(getString(R.string.notification_channel_scan_service_name))
                 .setContentText(content)
                 .setSmallIcon(icon)
+                // Void OpenHealth: a quiet background notice, never pop up or re-alert on updates
+                .setOnlyAlertOnce(true)
+                .setSilent(true)
+                .setShowWhen(false)
+                .setOngoing(true)
+                .setPriority(NotificationCompat.PRIORITY_MIN)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED)
                 .build();
     }
 
