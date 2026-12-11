@@ -102,6 +102,21 @@ abstract class OhTabFragment : Fragment() {
 class SomnFragment : OhTabFragment() {
     override val title = "Sömn"
 
+    private fun showSyncDiag(ctx: Context) {
+        OhSyncDiag.run(ctx) { text ->
+            if (!isAdded) return@run
+            android.app.AlertDialog.Builder(ctx)
+                .setTitle("Vad har kommit från klockan?")
+                .setMessage(text)
+                .setPositiveButton("Hämta nu") { _, _ ->
+                    nodomain.freeyourgadget.gadgetbridge.GBApplication.deviceService()
+                        .onFetchRecordedData(nodomain.freeyourgadget.gadgetbridge.model.RecordedDataTypes.TYPE_SYNC)
+                }
+                .setNegativeButton("Stäng", null)
+                .show()
+        }
+    }
+
     override fun build(ctx: Context) {
         // Last night
         val card = Oh.card(ctx, padDp = 18, radiusDp = 24, gapDp = 12)
@@ -151,6 +166,7 @@ class SomnFragment : OhTabFragment() {
             })
         } else {
             card.addView(Oh.label(ctx, "Ingen sömn registrerad i natt än. Synka klockan på morgonen.", 13f))
+            card.addView(Oh.button(ctx, "Felsök synken", false) { showSyncDiag(ctx) }, Oh.lp())
         }
         Oh.clickable(card) { startActivity(Intent(ctx, PulseSleepActivity::class.java)) }
         body.addView(card)
