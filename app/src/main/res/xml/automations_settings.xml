@@ -41,7 +41,7 @@
     <PreferenceCategory android:title="@string/pref_header_auto_fetch">
 
         <SwitchPreferenceCompat
-            android:defaultValue="false"
+            android:defaultValue="true"
             android:icon="@drawable/ic_refresh"
             android:key="auto_fetch_enabled"
             android:layout="@layout/preference_checkbox"

@@ -102,7 +102,7 @@ public class GBPrefs extends Prefs {
     public static final String INTENT_API_BROADCAST_EXPORT_ZIP = "intent_api_broadcast_zip_export";
 
     public static final String RECONNECT_SCAN_KEY = "prefs_general_key_auto_reconnect_scan";
-    public static final boolean RECONNECT_SCAN_DEFAULT = true; // Pulse: scan to reconnect after a drop
+    public static final boolean RECONNECT_SCAN_DEFAULT = false; // OpenHealth: plain BLE auto-connect, no extra scan notice
 
     public static final String USER_NAME = "mi_user_alias";
     public static final String USER_NAME_DEFAULT = "gadgetbridge-user";

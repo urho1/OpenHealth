@@ -73,7 +73,7 @@ public class GB {
     public static final String ACTION_ACTIVITY_SYNC = "nodomain.freeyourgadget.gadgetbridge.action.ACTIVITY_SYNC_FINISH";
 
     public static final String NOTIFICATION_CHANNEL_ID = "gadgetbridge";
-    public static final String NOTIFICATION_CHANNEL_ID_CONNECTION_STATUS = "gadgetbridge connection status";
+    public static final String NOTIFICATION_CHANNEL_ID_CONNECTION_STATUS = "openhealth_status_min";
     public static final String NOTIFICATION_CHANNEL_ID_SCAN_SERVICE = "openhealth_scan_quiet";
     public static final String NOTIFICATION_CHANNEL_HIGH_PRIORITY_ID = "gadgetbridge_high_priority";
     public static final String NOTIFICATION_CHANNEL_ID_TRANSFER = "gadgetbridge transfer";
@@ -130,8 +130,13 @@ public class GB {
             NotificationChannel channelConnectionStatus = new NotificationChannel(
                     NOTIFICATION_CHANNEL_ID_CONNECTION_STATUS,
                     context.getString(R.string.notification_channel_connection_status_name),
-                    NotificationManager.IMPORTANCE_LOW);
+                    NotificationManager.IMPORTANCE_MIN);
+            channelConnectionStatus.setShowBadge(false);
+            channelConnectionStatus.setSound(null, null);
+            channelConnectionStatus.enableVibration(false);
             notificationManager.createNotificationChannel(channelConnectionStatus);
+            // Void OpenHealth: old louder status channel
+            notificationManager.deleteNotificationChannel("gadgetbridge connection status");
 
             NotificationChannel channelScanService = new NotificationChannel(
                     NOTIFICATION_CHANNEL_ID_SCAN_SERVICE,
@@ -223,8 +228,6 @@ public class GB {
             GBDevice device = devices.get(0);
             String deviceName = device.getAliasOrName();
             String text = device.getStateString(context);
-
-            text += buildDeviceBatteryString(context, device);
 
             boolean connected = device.isInitialized();
             builder.setContentTitle(deviceName)
@@ -320,9 +323,10 @@ public class GB {
 
         builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
 
-        if (GBApplication.minimizeNotification()) {
-            builder.setPriority(Notification.PRIORITY_MIN);
-        }
+        builder.setPriority(NotificationCompat.PRIORITY_MIN)
+                .setSilent(true)
+                .setOnlyAlertOnce(true)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED);
         return builder.build();
     }
 
@@ -377,13 +381,23 @@ public class GB {
 
         builder.setVisibility(NotificationCompat.VISIBILITY_PUBLIC);
 
-        if (GBApplication.minimizeNotification()) {
-            builder.setPriority(Notification.PRIORITY_MIN);
-        }
+        builder.setPriority(NotificationCompat.PRIORITY_MIN)
+                .setSilent(true)
+                .setOnlyAlertOnce(true)
+                .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_DEFERRED);
         return builder.build();
     }
 
+    private static String lastStatusSig = null;
+
     public static void updateNotification(List<GBDevice> devices, Context context) {
+        // Void OpenHealth: only re-post when something visible changed, so a
+        // dismissed status notice doesn't pop back on every battery tick.
+        StringBuilder sig = new StringBuilder();
+        for (GBDevice d : devices) sig.append(d.getAddress()).append(':').append(d.getState()).append(';');
+        String s = sig.toString();
+        if (s.equals(lastStatusSig)) return;
+        lastStatusSig = s;
         Notification notification = createNotification(devices, context);
         notify(NOTIFICATION_ID, notification, context);
     }

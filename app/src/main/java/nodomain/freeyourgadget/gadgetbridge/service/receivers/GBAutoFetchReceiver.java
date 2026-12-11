@@ -43,7 +43,7 @@ public class GBAutoFetchReceiver extends BroadcastReceiver {
         LOG.info("Trigger auto fetch by {}", intent.getAction());
 
         final GBPrefs prefs = GBApplication.getPrefs();
-        if (!prefs.getBoolean(GBPrefs.PREF_AUTO_FETCH_ENABLED, false)) {
+        if (!prefs.getBoolean(GBPrefs.PREF_AUTO_FETCH_ENABLED, true)) {
             return;
         }
 

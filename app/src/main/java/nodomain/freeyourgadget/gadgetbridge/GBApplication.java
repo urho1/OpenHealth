@@ -311,6 +311,16 @@ public class GBApplication extends Application {
         if (!GBEnvironment.env().isTest()) {
             nodomain.freeyourgadget.gadgetbridge.openhealth.OhReminders.rescheduleAll(context);
             nodomain.freeyourgadget.gadgetbridge.openhealth.OhSleep.registerSyncListener(context);
+            // one-time: fetch watch data on unlock (sleep, HRV...) and drop the
+            // extra "scanning" foreground notice
+            if (!prefs.getBoolean("oh_sync_v1", false)) {
+                prefs.getPreferences().edit()
+                        .putBoolean(GBPrefs.PREF_AUTO_FETCH_ENABLED, true)
+                        .putString(GBPrefs.PREF_AUTO_FETCH_INTERVAL_LIMIT, "30")
+                        .putBoolean(GBPrefs.RECONNECT_SCAN_KEY, false)
+                        .putBoolean("oh_sync_v1", true)
+                        .apply();
+            }
             // one-time: move to VOID cyan as the default accent
             if (!prefs.getBoolean("oh_void_accent_v1", false)) {
                 if ("mint".equals(prefs.getString("pulse_accent", "mint"))) {
