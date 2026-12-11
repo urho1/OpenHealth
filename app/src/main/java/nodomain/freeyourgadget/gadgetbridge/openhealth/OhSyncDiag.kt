@@ -52,6 +52,12 @@ object OhSyncDiag {
                     lines += "• Senaste sömnfil från klockan: " + (sleepFile?.let { ago(ctx, it.lastModified()) } ?: "ingen")
                     val mon = dir?.let { latest(File(it, "MONITOR")) }
                     lines += "• Senaste aktivitetsfil: " + (mon?.let { ago(ctx, it.lastModified()) } ?: "ingen")
+                    val types = dir?.listFiles()?.filter { it.isDirectory }?.map { t ->
+                        val files = t.walkTopDown().filter { it.isFile }.toList()
+                        val first = files.minOfOrNull { it.lastModified() } ?: 0L
+                        "${t.name} ${files.size} (från ${android.text.format.DateFormat.format("d/M", first)})"
+                    }?.sorted().orEmpty()
+                    lines += "• Filtyper: " + (if (types.isEmpty()) "inga" else types.joinToString(", "))
                 }
             }
         }

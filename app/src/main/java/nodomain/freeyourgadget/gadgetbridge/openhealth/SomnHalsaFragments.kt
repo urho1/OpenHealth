@@ -105,7 +105,7 @@ class SomnFragment : OhTabFragment() {
     private fun showSyncDiag(ctx: Context) {
         OhSyncDiag.run(ctx) { text ->
             if (!isAdded) return@run
-            android.app.AlertDialog.Builder(ctx)
+            androidx.appcompat.app.AlertDialog.Builder(ctx)
                 .setTitle("Vad har kommit från klockan?")
                 .setMessage(text)
                 .setPositiveButton("Hämta nu") { _, _ ->
