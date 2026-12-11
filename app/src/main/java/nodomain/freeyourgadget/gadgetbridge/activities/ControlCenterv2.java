@@ -642,8 +642,8 @@ public class ControlCenterv2 extends AppCompatActivity
         @Override
         public Fragment createFragment(int position) {
             switch (position) {
-                case 1:  return DashboardFragment.newInstance("sleep");
-                case 2:  return DashboardFragment.newInstance("health");
+                case 1:  return new nodomain.freeyourgadget.gadgetbridge.openhealth.SomnFragment();
+                case 2:  return new nodomain.freeyourgadget.gadgetbridge.openhealth.HalsaFragment();
                 case 3:  return new nodomain.freeyourgadget.gadgetbridge.openhealth.KroppFragment();
                 case 4:  return new nodomain.freeyourgadget.gadgetbridge.openhealth.FastaFragment();
                 default: return new nodomain.freeyourgadget.gadgetbridge.openhealth.IdagFragment();
