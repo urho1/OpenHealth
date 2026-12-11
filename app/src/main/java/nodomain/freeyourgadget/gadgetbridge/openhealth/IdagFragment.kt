@@ -36,6 +36,68 @@ class IdagFragment : Fragment() {
     private lateinit var header: LinearLayout
     private var snap = OhSnapshot()
 
+    private val exportLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) try {
+            OhBackup.export(requireContext(), uri)
+            android.widget.Toast.makeText(requireContext(), "✅ Säkerhetskopian är sparad", android.widget.Toast.LENGTH_LONG).show()
+            render()
+        } catch (e: Exception) {
+            android.widget.Toast.makeText(requireContext(), "Kunde inte spara: ${e.message}", android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private val importLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) importFrom(uri)
+    }
+
+    private fun importFrom(uri: android.net.Uri) {
+        val ctx = requireContext()
+        val o = try { OhBackup.read(ctx, uri) } catch (e: Exception) {
+            androidx.appcompat.app.AlertDialog.Builder(ctx).setMessage("Filen gick inte att läsa: ${e.message}")
+                .setPositiveButton(android.R.string.ok, null).show(); return
+        }
+        when (OhBackup.kind(o)) {
+            "own" -> androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setTitle("Återställa säkerhetskopian?")
+                .setMessage("All data i Void OpenHealth (fastor, journal, vikter, sömnbetyg, påminnelser) ersätts med innehållet i filen. Klockans data påverkas inte.")
+                .setPositiveButton("Återställ") { _, _ ->
+                    OhBackup.restoreOwn(ctx, o); reload()
+                    android.widget.Toast.makeText(ctx, "✅ Återställd", android.widget.Toast.LENGTH_LONG).show()
+                }
+                .setNegativeButton(android.R.string.cancel, null).show()
+            "void" -> {
+                val sum = OhBackup.importVoid(ctx, o)
+                reload()
+                androidx.appcompat.app.AlertDialog.Builder(ctx).setTitle("VOID-data importerad")
+                    .setMessage("Lade till: $sum.\n\nSådant som redan fanns hoppades över, så du kan importera samma fil igen utan dubbletter.")
+                    .setPositiveButton(android.R.string.ok, null).show()
+            }
+            else -> androidx.appcompat.app.AlertDialog.Builder(ctx)
+                .setMessage("Det här ser inte ut som en säkerhetskopia från Void OpenHealth eller VOID.")
+                .setPositiveButton(android.R.string.ok, null).show()
+        }
+    }
+
+    private fun backupCard(ctx: Context): View = Oh.card(ctx, padDp = 14, gapDp = 8).apply {
+        addView(Oh.label(ctx, "💾 SÄKERHETSKOPIA", 11f, Oh.dim(ctx), Oh.medium))
+        val last = OhBackup.lastExport(ctx)
+        val days = if (last > 0) ((System.currentTimeMillis() - last) / 86_400_000L).toInt() else -1
+        addView(Oh.label(ctx, when {
+            last == 0L -> "Du har ingen säkerhetskopia än. Spara en fil, till exempel i Drive eller på datorn, så försvinner inget om du byter telefon."
+            days == 0 -> "Senast sparad i dag."
+            else -> "Senast sparad för $days dagar sedan."
+        }, 13f, if (last == 0L || days > 14) Oh.orange(ctx) else Oh.dim(ctx)))
+        addView(Oh.hbox(ctx, 10).apply {
+            addView(Oh.button(ctx, "Importera", false) { importLauncher.launch(arrayOf("application/json", "text/plain", "*/*")) },
+                Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(Oh.button(ctx, "Spara kopia", true, Oh.VOID_CYAN) { exportLauncher.launch(OhBackup.fileName()) },
+                Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }, Oh.lp())
+        addView(Oh.label(ctx, "Importera tar både Void OpenHealth-kopior och din gamla VOID-backup (.json).", 11f))
+    }
+
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) { reload() }
     }
@@ -139,6 +201,8 @@ class IdagFragment : Fragment() {
             })
             Oh.clickable(this) { startActivity(Intent(ctx, PulseWorkoutsActivity::class.java)) }
         })
+
+        content.addView(backupCard(ctx))
     }
 
     private fun dagsformCard(ctx: Context): View {
