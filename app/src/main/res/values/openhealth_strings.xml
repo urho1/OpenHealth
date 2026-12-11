@@ -86,4 +86,5 @@
     <string name="oh_bone">Bone mass</string>
     <string name="oh_scale_coming">Fat, muscle, water and bone will appear here once your Huawei CH100 scale is connected.</string>
     <string name="oh_recent_weights">Recent weigh-ins</string>
+    <string name="oh_widget_desc">Dagsform, fasta, vatten och steg</string>
 </resources>

@@ -133,6 +133,8 @@ android {
         versionName "0.99.1"
         versionCode 259
         vectorDrawables.useSupportLibrary = true
+        // Void OpenHealth: modern phones only (64-bit ARM)
+        ndk { abiFilters "arm64-v8a" }
         buildConfigField "String", "GIT_HASH_SHORT", "\"${getGitHashShort()}\""
         buildConfigField "String", "GIT_DIRTY_STATUS", "\"${getGitDirtyFlag()}\""
         buildConfigField "boolean", "INTERNET_ACCESS", "false"
@@ -142,6 +144,11 @@ android {
         manifestPlaceholders = [
             appAuthRedirectScheme: "${applicationId}"
         ]
+    }
+
+    // Void OpenHealth: only Swedish + English UI strings
+    androidResources {
+        localeFilters += ["en", "sv"]
     }
 
     signingConfigs {
@@ -207,6 +214,10 @@ android {
         }
 
         debug {
+            // Void OpenHealth: shrink code + resources so the APK stays small
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             // separate package so test installs sit alongside the F-Droid release, never clashing
             applicationIdSuffix ".debug"
             versionNameSuffix "-debug"

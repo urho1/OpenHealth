@@ -95,6 +95,7 @@ class FastaStore(private val ctx: Context) {
     fun begin(at: Long = System.currentTimeMillis()) {
         p.edit().putLong("start", at).commit()
         OhFastAlerts.reschedule(ctx)
+        OhWidget.refresh(ctx)
     }
 
     fun finish(at: Long = System.currentTimeMillis()): FastRecord? {
@@ -106,6 +107,7 @@ class FastaStore(private val ctx: Context) {
             .put("goal", rec.goalHours).put("completed", rec.completed))
         p.edit().putString("records", tail(arr, 1000).toString()).putLong("start", 0L).commit()
         OhFastAlerts.onFinished(ctx, at)
+        OhWidget.refresh(ctx)
         return rec
     }
 
@@ -128,6 +130,7 @@ class FastaStore(private val ctx: Context) {
     fun addWater(ml: Int) {
         val k = "water_" + dayKey()
         p.edit().putInt(k, maxOf(0, p.getInt(k, 0) + ml)).apply()
+        OhWidget.refresh(ctx)
     }
 
     fun doses(name: String, day: String = dayKey()): Int = p.getInt("dose_${name}_$day", 0)

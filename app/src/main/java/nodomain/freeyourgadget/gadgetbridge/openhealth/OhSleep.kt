@@ -248,6 +248,7 @@ object OhSleep {
             object : android.content.BroadcastReceiver() {
                 override fun onReceive(c: Context?, i: Intent?) {
                     if (mightAsk(app)) OhData.load(app) { snap -> maybePrompt(app, snap) }
+                    OhWidget.refresh(app)
                 }
             }, android.content.IntentFilter(nodomain.freeyourgadget.gadgetbridge.GBApplication.ACTION_NEW_DATA))
     }

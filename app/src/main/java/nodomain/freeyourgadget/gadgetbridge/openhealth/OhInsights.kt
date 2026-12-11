@@ -420,5 +420,5 @@ object OhInsights {
             .setPositiveButton(android.R.string.ok, null).show()
     }
 
-    fun rescheduleAll(ctx: Context) { scheduleWater(ctx); scheduleWeekly(ctx) }
+    fun rescheduleAll(ctx: Context) { scheduleWater(ctx); scheduleWeekly(ctx); OhWatchBattery.schedule(ctx) }
 }

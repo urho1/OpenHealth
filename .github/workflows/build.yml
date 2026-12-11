@@ -17,8 +17,20 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Fast debug-nyckel (så att uppdateringar kan installeras ovanpå)
-        run: mkdir -p ~/.android && cp ci/debug.keystore ~/.android/debug.keystore
+      - name: Signeringsnyckel (egen om OH_KEY_PASS finns, annars testnyckeln)
+        env:
+          OH_KEY_PASS: ${{ secrets.OH_KEY_PASS }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$OH_KEY_PASS" ]; then
+            printf %s "$OH_KEY_PASS" > /tmp/kp
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ci/release.keystore.enc -out ~/.android/debug.keystore -pass file:/tmp/kp
+            rm -f /tmp/kp
+            echo "Signerar med egen nyckel"
+          else
+            cp ci/debug.keystore ~/.android/debug.keystore
+            echo "Signerar med testnyckeln"
+          fi
       - name: Bygg debug-APK
         run: ./gradlew assembleMainlineDebug --stacktrace
       - uses: actions/upload-artifact@v4

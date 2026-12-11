@@ -207,6 +207,7 @@ class OhReminderReceiver : BroadcastReceiver() {
             OhFastAlerts.ACTION_AFTER -> OhFastAlerts.fireAfter(context)
             OhInsights.ACTION_WEEKLY -> OhInsights.fireWeekly(context)
             OhInsights.ACTION_WATER -> OhInsights.fireWater(context)
+            OhWatchBattery.ACTION -> OhWatchBattery.fire(context)
             else -> {
                 val id = intent.getIntExtra("reminder_id", -1)
                 if (id >= 0) OhReminders.fire(context, id)

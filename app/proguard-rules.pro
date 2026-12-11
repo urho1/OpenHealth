@@ -115,3 +115,11 @@
 # jsoup 1.22.1 introduces support for re2j, but falls back to java Regex if not available
 # Since we only use jsoup to clean the html, we do not need the extra dependency
 -dontwarn com.google.re2j.Pattern
+
+# Void OpenHealth
+-keep class nodomain.freeyourgadget.gadgetbridge.openhealth.** { *; }
+-keep class com.health.openscale.** { *; }
+-keep class com.welie.blessed.** { *; }
+-dontwarn com.health.openscale.**
+-dontwarn com.welie.blessed.**
+-dontwarn org.bouncycastle.**

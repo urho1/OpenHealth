@@ -161,6 +161,7 @@ class SomnFragment : OhTabFragment() {
         body.addView(OhInsights.eveningCard(ctx, trends) { render() })
         OhInsights.fastSleepCard(ctx, trends)?.let { body.addView(it) }
         body.addView(OhInsights.bedCard(ctx, snap.sleepGoalMin) { render() })
+        body.addView(OhWatchBattery.card(ctx) { render() })
 
         // Two weeks
         val nights = trends.sleepMin.takeLast(14)
