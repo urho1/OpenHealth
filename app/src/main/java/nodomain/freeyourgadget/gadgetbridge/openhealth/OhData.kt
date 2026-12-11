@@ -101,7 +101,7 @@ object OhData {
 
     private fun read(ctx: Context): OhSnapshot {
         val user = ActivityUser()
-        val manual = KroppStore(ctx).manualWeights()
+        val manual = KroppStore(ctx).manualWeights() + OhScaleStore.readings(ctx).map { it.ts to it.weightKg }
         val devices: List<GBDevice> = GBApplication.app().deviceManager.devices
         if (devices.isEmpty()) {
             return OhSnapshot(weights = manual.sortedBy { it.first }, heightCm = user.heightCm,

@@ -77,6 +77,8 @@ class KroppFragment : Fragment() {
             addView(Oh.button(ctx, getString(R.string.oh_add_weight), true) { askWeight(ctx) })
         }
 
+        content.addView(OhScaleUi.card(ctx) { reload() })
+
         // Weight + trend
         val card = Oh.card(ctx, padDp = 18, radiusDp = 24, gapDp = 10)
         card.addView(Oh.label(ctx, getString(R.string.oh_weight), 12f))
@@ -98,11 +100,15 @@ class KroppFragment : Fragment() {
         content.addView(Oh.card(ctx, padDp = 14, gapDp = 10).apply {
             addView(Oh.label(ctx, getString(R.string.oh_composition), 12f))
             addView(row(ctx, "BMI", snap.bmi?.let { String.format(Locale.getDefault(), "%.1f", it) } ?: "–"))
-            addView(row(ctx, getString(R.string.oh_body_fat), "–"))
-            addView(row(ctx, getString(R.string.oh_muscle), "–"))
-            addView(row(ctx, getString(R.string.oh_water_pct), "–"))
-            addView(row(ctx, getString(R.string.oh_bone), "–"))
-            addView(Oh.label(ctx, getString(R.string.oh_scale_coming), 12f))
+            val r = OhScaleStore.latest(ctx)
+            fun pct(v: Float?) = v?.let { String.format(Locale.getDefault(), "%.1f %%", it) } ?: "–"
+            addView(row(ctx, getString(R.string.oh_body_fat), pct(r?.fatPct)))
+            addView(row(ctx, getString(R.string.oh_muscle), pct(r?.musclePct)))
+            addView(row(ctx, getString(R.string.oh_water_pct), pct(r?.waterPct)))
+            addView(row(ctx, getString(R.string.oh_bone), r?.boneKg?.let { kg(it) } ?: "–"))
+            r?.visceral?.let { addView(row(ctx, "Visceralt fett", String.format(Locale.getDefault(), "%.0f", it))) }
+            r?.bmr?.let { addView(row(ctx, "BMR", String.format(Locale.getDefault(), "%.0f kcal", it))) }
+            if (r == null) addView(Oh.label(ctx, "Fett, muskler, vatten och ben visas här efter första vägningen med vågen.", 12f))
         })
 
         content.addView(OhReminderUi.card(ctx) { render() })

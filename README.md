@@ -6,7 +6,7 @@ En privat allt-i-ett hälsoapp för Android. Garmin-klocka, kroppsvåg (Huawei C
 OpenHealth bygger på arbetet från:
 - [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge) och alla dess bidragsgivare
 - [Pulse](https://github.com/zoop-dev/pulse) av zoop (utgångspunkt, commit `4ef13c310cbc5b1879d10f55a758df4058683fc7`)
-- [openScale](https://github.com/oliexdev/openScale) (vågstöd, kommer)
+- [openScale](https://github.com/oliexdev/openScale) av oliexdev (GPLv3) – alla vågdrivrutiner i `com.health.openscale`, porterade med `tools/port_openscale.py`
 
 ## Licens
 AGPL-3.0, samma som Gadgetbridge. Se [LICENSE](LICENSE).
