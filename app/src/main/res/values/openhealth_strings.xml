@@ -87,4 +87,10 @@
     <string name="oh_scale_coming">Fat, muscle, water and bone will appear here once your Huawei CH100 scale is connected.</string>
     <string name="oh_recent_weights">Recent weigh-ins</string>
     <string name="oh_widget_desc">Dagsform, fasta, vatten och steg</string>
+    <string name="oh_widget_fast_desc">Fastetimer och hur långt du kommit mot målet</string>
+    <string name="oh_widget_water_desc">Vatten idag med knapp för +1 glas</string>
+    <string name="oh_widget_sleep_desc">Nattens sömn och sömnpoäng</string>
+    <string name="oh_widget_steps_desc">Steg idag mot ditt mål</string>
+    <string name="oh_widget_dagsform_desc">Dagens form i en ring</string>
+    <string name="oh_widget_body_desc">Senaste vikt och förändring senaste veckan</string>
 </resources>

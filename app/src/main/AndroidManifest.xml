@@ -713,7 +713,7 @@
 
         <receiver
             android:name=".openhealth.OhWidget"
-            android:label="Void OpenHealth"
+            android:label="Översikt"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -721,6 +721,78 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/oh_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".openhealth.OhWidgetFast"
+            android:label="Fasta"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/oh_widget_fast_info" />
+        </receiver>
+
+        <receiver
+            android:name=".openhealth.OhWidgetWater"
+            android:label="Vatten"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/oh_widget_water_info" />
+        </receiver>
+
+        <receiver
+            android:name=".openhealth.OhWidgetSleep"
+            android:label="Sömn"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/oh_widget_sleep_info" />
+        </receiver>
+
+        <receiver
+            android:name=".openhealth.OhWidgetSteps"
+            android:label="Steg"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/oh_widget_steps_info" />
+        </receiver>
+
+        <receiver
+            android:name=".openhealth.OhWidgetDagsform"
+            android:label="Dagsform"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/oh_widget_dagsform_info" />
+        </receiver>
+
+        <receiver
+            android:name=".openhealth.OhWidgetBody"
+            android:label="Vikt"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/oh_widget_body_info" />
         </receiver>
 
         <receiver

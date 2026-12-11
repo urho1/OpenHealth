@@ -46,12 +46,17 @@ class OhWidget : AppWidgetProvider() {
         fun refresh(ctx: Context) {
             val app = ctx.applicationContext
             val mgr = AppWidgetManager.getInstance(app) ?: return
-            val ids = try { mgr.getAppWidgetIds(ComponentName(app, OhWidget::class.java)) } catch (_: Exception) { return }
-            if (ids.isEmpty()) return
-            OhData.load(app) { snap -> render(app, mgr, ids, snap) }
+            fun idsOf(c: Class<*>) = try { mgr.getAppWidgetIds(ComponentName(app, c)) } catch (_: Exception) { IntArray(0) }
+            val big = idsOf(OhWidget::class.java)
+            val small = OhSmallWidget.KINDS.map { (cls, kind) -> kind to idsOf(cls) }.filter { it.second.isNotEmpty() }
+            if (big.isEmpty() && small.isEmpty()) return
+            OhData.load(app) { snap ->
+                if (big.isNotEmpty()) render(app, mgr, big, snap)
+                for ((kind, ids) in small) OhSmallWidget.render(app, mgr, ids, kind, snap)
+            }
         }
 
-        private fun openApp(ctx: Context, tab: String, code: Int): PendingIntent {
+        internal fun openApp(ctx: Context, tab: String, code: Int): PendingIntent {
             val i = Intent(ctx, ControlCenterv2::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .putExtra(ControlCenterv2.EXTRA_OPEN_TAB, tab)
@@ -90,8 +95,12 @@ class OhWidget : AppWidgetProvider() {
         }
 
         /** VOID gradient ring with the score in monospace. */
-        private fun ring(ctx: Context, score: Int?): Bitmap {
-            val size = (76 * ctx.resources.displayMetrics.density).toInt().coerceIn(120, 320)
+        private fun ring(ctx: Context, score: Int?): Bitmap = ring(ctx, score, score?.toString() ?: "–", 76)
+
+        /** VOID gradient ring: [progress] 0–100 (null = empty track), [center] text. */
+        internal fun ring(ctx: Context, progress: Int?, center: String, dp: Int): Bitmap {
+            val score = progress
+            val size = (dp * ctx.resources.displayMetrics.density).toInt().coerceIn(96, 320)
             val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
             val c = Canvas(bmp)
             val stroke = size * 0.11f
@@ -108,10 +117,10 @@ class OhWidget : AppWidgetProvider() {
             val t = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Oh.text(ctx); textAlign = Paint.Align.CENTER
                 typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-                textSize = size * if (score != null) 0.32f else 0.26f
+                textSize = size * when { center.length <= 2 -> 0.32f; center.length == 3 -> 0.26f; else -> 0.2f }
             }
             val y = size / 2f - (t.descent() + t.ascent()) / 2
-            c.drawText(score?.toString() ?: "–", size / 2f, y, t)
+            c.drawText(center, size / 2f, y, t)
             return bmp
         }
     }
