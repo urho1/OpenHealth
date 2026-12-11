@@ -25,7 +25,6 @@ import android.os.Looper
 import androidx.annotation.StringRes
 import nodomain.freeyourgadget.gadgetbridge.R
 import com.health.openscale.core.bluetooth.BluetoothEvent
-import com.health.openscale.core.bluetooth.ScaleCommunicator
 import com.health.openscale.core.bluetooth.data.ScaleMeasurement
 import com.health.openscale.core.bluetooth.data.ScaleUser
 import com.health.openscale.core.data.MeasurementType

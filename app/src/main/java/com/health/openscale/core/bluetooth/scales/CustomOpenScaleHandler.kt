@@ -126,7 +126,7 @@ class CustomOpenScaleHandler : ScaleDeviceHandler() {
         val line = raw.trimEnd('\r') // defensive (some modules send \r\n)
         if (line.length < 3 || line[0] != '$' || line[2] != '$') {
             userWarn(
-                com.health.openscale.R.string.os_bt_error_handler_parse_error,
+                nodomain.freeyourgadget.gadgetbridge.R.string.os_bt_error_handler_parse_error,
                 "Invalid frame: $line"
             )
             return
@@ -154,7 +154,7 @@ class CustomOpenScaleHandler : ScaleDeviceHandler() {
         // Expect at least 11 fields (index + 10 values)
         if (f.size < 11) {
             userWarn(
-                com.health.openscale.R.string.os_bt_error_handler_parse_error,
+                nodomain.freeyourgadget.gadgetbridge.R.string.os_bt_error_handler_parse_error,
                 "Too few CSV fields in data record: $csv"
             )
             return
@@ -188,7 +188,7 @@ class CustomOpenScaleHandler : ScaleDeviceHandler() {
 
             if (computed != givenChecksum) {
                 userWarn(
-                    com.health.openscale.R.string.os_bt_error_handler_parse_error,
+                    nodomain.freeyourgadget.gadgetbridge.R.string.os_bt_error_handler_parse_error,
                     "Checksum mismatch: calc=$computed recv=$givenChecksum"
                 )
                 return
@@ -209,7 +209,7 @@ class CustomOpenScaleHandler : ScaleDeviceHandler() {
             logD("Published measurement: ts=$whenDate kg=$weight fat=$fat water=$water muscle=$muscle")
         } catch (t: Throwable) {
             userWarn(
-                com.health.openscale.R.string.os_bt_error_handler_parse_error,
+                nodomain.freeyourgadget.gadgetbridge.R.string.os_bt_error_handler_parse_error,
                 "Failed to parse data record: ${t.message}"
             )
         }

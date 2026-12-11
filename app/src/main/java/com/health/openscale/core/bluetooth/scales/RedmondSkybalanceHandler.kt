@@ -71,7 +71,7 @@ class RedmondSkybalanceHandler : ScaleDeviceHandler() {
                         kotlin.math.abs(parsed.weightKg - lastPreviewWeightKg) >= LIVE_PREVIEW_STEP_KG
                     ) {
                         userInfo(
-                            com.health.openscale.R.string.os_bluetooth_scale_info_measuring_weight,
+                            nodomain.freeyourgadget.gadgetbridge.R.string.os_bluetooth_scale_info_measuring_weight,
                             parsed.weightKg
                         )
                         lastPreviewWeightKg = parsed.weightKg

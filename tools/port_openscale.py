@@ -77,6 +77,7 @@ for rel in files:
     t = open(f'{SRC}/{rel}', encoding='utf-8').read()
     t = re.sub(r'(?m)^import androidx\.compose\..*\n', '', t)
     t = t.replace('import com.health.openscale.R\n', 'import nodomain.freeyourgadget.gadgetbridge.R\n')
+    t = t.replace('com.health.openscale.R.', 'nodomain.freeyourgadget.gadgetbridge.R.')
     t = strip_composables(t)
     t = re.sub(r'\bImageVector\b', 'Any', t)
     t = re.sub(r'\bIcons\.(?:AutoMirrored\.)?(?:Filled|Outlined|Rounded|Default|TwoTone|Sharp)\.\w+', 'Unit', t)
@@ -88,7 +89,7 @@ for rel in files:
         # keep only the tuning types; the adapter itself is replaced by OhScaleSession
         cut = t.find('class FacadeDriverSettings')
         t = t[:cut]
-        t = re.sub(r'(?m)^import com\.health\.openscale\.core\.(facade|data\.User)\b.*\n', '', t)
+        t = re.sub(r'(?m)^import com\.health\.openscale\.core\.(facade|data\.User|bluetooth\.ScaleCommunicator)\b.*\n', '', t)
     if rel.endswith('ScaleCommunicator.kt'):
         cut = t.find('interface ScaleCommunicator')
         t = t[:cut]

@@ -57,7 +57,7 @@ class IHealthHS3Handler : ScaleDeviceHandler() {
 
     override fun onConnected(user: ScaleUser) {
         // Nothing to configure on SPP; just tell UI to step on the scale
-        userInfo(com.health.openscale.R.string.os_bt_info_step_on_scale)
+        userInfo(nodomain.freeyourgadget.gadgetbridge.R.string.os_bt_info_step_on_scale)
     }
 
     override fun onNotification(characteristic: UUID, data: ByteArray, user: ScaleUser) {
