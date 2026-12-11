@@ -319,6 +319,11 @@ class FastaFragment : Fragment() {
             card.addView(counterRow(ctx, x.second, x.third, "$n ${if (n == 1) "dos" else "doser"}",
                 { store.addDose(x.first, -1) }, { store.addDose(x.first, 1) }))
         }
+        val smart = OhInsights.waterSmart(ctx)
+        card.addView(Oh.hbox(ctx, 8).apply {
+            addView(Oh.label(ctx, "Påminn om vatten om jag ligger efter (kl 15 och 19)", 13f), Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(Oh.pill(ctx, if (smart) "På" else "Av", smart) { OhInsights.setWaterSmart(ctx, !smart); renderBody() }.apply { minWidth = Oh.dp(ctx, 56) })
+        })
         return card
     }
 

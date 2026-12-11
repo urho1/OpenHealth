@@ -132,8 +132,16 @@ class IdagFragment : Fragment() {
             if (i?.getStringExtra(OhFastAlerts.EXTRA_ACTION) == "sleep_rate") {
                 i.removeExtra(OhFastAlerts.EXTRA_ACTION)
                 OhSleep.rateDialog(requireContext(), snap, null) { render() }
+            } else if (i?.getStringExtra(OhFastAlerts.EXTRA_ACTION) == "week") {
+                i.removeExtra(OhFastAlerts.EXTRA_ACTION)
+                showWeek()
             }
         }
+    }
+
+    private fun showWeek() {
+        val ctx = context ?: return
+        OhTrendData.load(ctx) { t -> if (isAdded) OhInsights.showWeek(requireContext(), snap, t) }
     }
 
     private fun openTab(i: Int) { (activity as? ControlCenterv2)?.openTab(i) }
@@ -200,6 +208,18 @@ class IdagFragment : Fragment() {
                 addView(Oh.label(ctx, "›", 20f))
             })
             Oh.clickable(this) { startActivity(Intent(ctx, PulseWorkoutsActivity::class.java)) }
+        })
+
+        content.addView(Oh.card(ctx, padDp = 14, gapDp = 8).apply {
+            addView(Oh.label(ctx, "📊 VECKORAPPORT", 11f, Oh.dim(ctx), Oh.medium))
+            addView(Oh.label(ctx, "Sömn, fasta, vikt och mående för veckan. Kommer som avisering söndagar kl 19.", 13f))
+            val on = OhInsights.weeklyOn(ctx)
+            addView(Oh.hbox(ctx, 10).apply {
+                addView(Oh.button(ctx, if (on) "Avisering på" else "Avisering av", on, Oh.VOID_PURPLE) {
+                    OhInsights.setWeeklyOn(ctx, !on); render()
+                }, Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                addView(Oh.button(ctx, "Visa nu", false) { showWeek() }, Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            }, Oh.lp())
         })
 
         content.addView(backupCard(ctx))

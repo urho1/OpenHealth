@@ -158,6 +158,10 @@ class SomnFragment : OhTabFragment() {
         // Own rating vs watch
         body.addView(OhSleep.card(ctx, snap) { render() })
 
+        body.addView(OhInsights.eveningCard(ctx, trends) { render() })
+        OhInsights.fastSleepCard(ctx, trends)?.let { body.addView(it) }
+        body.addView(OhInsights.bedCard(ctx, snap.sleepGoalMin) { render() })
+
         // Two weeks
         val nights = trends.sleepMin.takeLast(14)
         val avg = nights.filter { it > 0 }.takeIf { it.isNotEmpty() }?.average()?.toInt()
@@ -241,6 +245,8 @@ class HalsaFragment : OhTabFragment() {
             Oh.clickable(this) { OhTrendData.openChart(ctx, "stress") }
         }
         body.addView(stressCard)
+
+        body.addView(OhInsights.stressCard(ctx, snap.stress) { render() })
 
         body.addView(Oh.hbox(ctx, 10).apply {
             addView(Oh.card(ctx, padDp = 14, gapDp = 4).apply {

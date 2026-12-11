@@ -29,6 +29,7 @@ enum class ReminderKind(val id: String, val emoji: String, val title: String, va
     WATER("water", "💧", "Drick vatten", "Dags för ett glas vatten", "fasta"),
     ELEC("elec", "🧂", "Elektrolyter", "Dags för salt, magnesium eller kalium", "fasta"),
     JOURNAL("journal", "📓", "Journal", "Hur mår du? Skriv några rader i journalen", "fasta"),
+    BED("bed", "🌙", "Läggdags", "Dags att varva ner och lägga dig", "sleep"),
     CUSTOM("custom", "🔔", "Egen", "Påminnelse", "today");
 
     companion object { fun of(id: String?) = entries.firstOrNull { it.id == id } ?: CUSTOM }
@@ -155,6 +156,7 @@ object OhReminders {
             ensureChannel(ctx)
             all(ctx).forEach { schedule(ctx, it) }
             OhFastAlerts.reschedule(ctx)
+            OhInsights.rescheduleAll(ctx)
         } catch (e: Exception) {
             LOG.warn("OpenHealth: could not schedule reminders", e)
         }
@@ -203,6 +205,8 @@ class OhReminderReceiver : BroadcastReceiver() {
         when (intent.action) {
             OhFastAlerts.ACTION_MS -> OhFastAlerts.fireMilestone(context, intent.getLongExtra("start", 0L), intent.getIntExtra("pct", 0))
             OhFastAlerts.ACTION_AFTER -> OhFastAlerts.fireAfter(context)
+            OhInsights.ACTION_WEEKLY -> OhInsights.fireWeekly(context)
+            OhInsights.ACTION_WATER -> OhInsights.fireWater(context)
             else -> {
                 val id = intent.getIntExtra("reminder_id", -1)
                 if (id >= 0) OhReminders.fire(context, id)

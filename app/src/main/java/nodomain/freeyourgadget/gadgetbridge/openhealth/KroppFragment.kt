@@ -111,6 +111,7 @@ class KroppFragment : Fragment() {
             if (r == null) addView(Oh.label(ctx, "Fett, muskler, vatten och ben visas här efter första vägningen med vågen.", 12f))
         })
 
+        content.addView(OhInsights.waistCard(ctx, snap.heightCm) { render() })
         content.addView(OhReminderUi.card(ctx) { render() })
 
         // Recent weigh-ins
