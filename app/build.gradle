@@ -127,7 +127,7 @@ android {
         //noinspection OldTargetApi
         targetSdk = 35
         // Note: update sourceCompatibility and targetCompatibility when changing minSdk
-        minSdk = 23
+        minSdk = 28 // Void OpenHealth: blessed-kotlin (scale drivers) needs Android 9+
 
         // Note: always bump BOTH versionCode and versionName!
         versionName "0.99.1"
