@@ -329,9 +329,30 @@ class OhScaleSession(private val ctx: Context, private val listener: Listener) {
         val w = f(m, MeasurementType.WEIGHT) ?: return null
         var muscle = f(m, MeasurementType.MUSCLE)
         if (muscle != null && muscle > 100f) muscle = muscle / w * 100f
-        return ScaleReading(m.dateTime?.time ?: System.currentTimeMillis(), w, f(m, MeasurementType.BODY_FAT),
-            f(m, MeasurementType.WATER), muscle, f(m, MeasurementType.BONE), f(m, MeasurementType.VISCERAL_FAT),
-            f(m, MeasurementType.BMR), f(m, MeasurementType.LBM))
+        var fat = f(m, MeasurementType.BODY_FAT)
+        var water = f(m, MeasurementType.WATER)
+        var bone = f(m, MeasurementType.BONE)
+        var bmr = f(m, MeasurementType.BMR)
+        var lbm = f(m, MeasurementType.LBM)
+        // Scales like the Huawei CH100 only send weight, fat and impedance. Fill in the rest from
+        // impedance + your profile with openScale's standard BIA formulas (estimates, like the scale's own app).
+        val imp = f(m, MeasurementType.IMPEDANCE)
+        val u = user()
+        if (imp != null && imp in 100f..3999f && u.bodyHeight > 100f && (water == null || muscle == null || bone == null)) {
+            try {
+                val lib = com.health.openscale.core.bluetooth.libs.StandardImpedanceLib(
+                    u.gender, u.age, w.toDouble(), u.bodyHeight / 100.0, imp.toDouble())
+                fun ok(x: Double, lo: Double, hi: Double) = x.takeIf { it.isFinite() && it in lo..hi }?.toFloat()
+                if (fat == null) fat = ok(lib.totalFatPercentage, 3.0, 70.0)
+                if (water == null) water = ok(lib.totalBodyWaterPercentage, 30.0, 80.0)
+                if (muscle == null) muscle = ok(lib.skeletalMusclePercentage, 15.0, 70.0)
+                if (bone == null) bone = ok(lib.boneMassKg, 0.5, 8.0)
+                if (bmr == null) bmr = ok(lib.basalMetabolicRate, 800.0, 4000.0)
+                if (lbm == null) lbm = ok(lib.fatFreeMassKg, 20.0, 150.0)
+            } catch (_: Exception) { }
+        }
+        return ScaleReading(m.dateTime?.time ?: System.currentTimeMillis(), w, fat, water, muscle, bone,
+            f(m, MeasurementType.VISCERAL_FAT), bmr, lbm)
     }
 
     @SuppressLint("MissingPermission")

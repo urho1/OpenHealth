@@ -58,6 +58,8 @@ object OhReminderUi {
         var hour = existing?.hour ?: 8
         var minute = existing?.minute ?: 0
         val days = (existing?.days ?: (1..7).toSet()).toMutableSet()
+        // "1 gång/vecka": tapping a day moves the single day instead of adding one
+        var weekly = days.size == 1
         var lead = existing?.leadMin ?: 10
 
         val v = Oh.vbox(ctx, 12).apply { val p = Oh.dp(ctx, 20); setPadding(p, Oh.dp(ctx, 12), p, 0) }
@@ -103,13 +105,22 @@ object OhReminderUi {
             dayRow.removeAllViews()
             Reminder.DAY_ORDER.forEach { d ->
                 dayRow.addView(Oh.pill(ctx, Reminder.DAY_LETTER[d]!!, d in days) {
-                    if (!days.add(d) && days.size > 1) days.remove(d); drawDays()
+                    if (weekly) { days.clear(); days.add(d) }
+                    else if (!days.add(d) && days.size > 1) days.remove(d)
+                    drawDays()
                 }.apply { setPadding(0, 0, 0, 0); contentDescription = Reminder.DAY_SHORT[d] },
                     Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             }
             quick.removeAllViews()
-            listOf("Varje dag" to (1..7).toSet(), "Vardagar" to setOf(2, 3, 4, 5, 6), "1 gång/vecka" to setOf(2)).forEach { (n, set) ->
-                quick.addView(Oh.pill(ctx, n, days == set) { days.clear(); days.addAll(set); drawDays() }.apply {
+            listOf("Varje dag" to (1..7).toSet(), "Vardagar" to setOf(2, 3, 4, 5, 6), "1 gång/vecka" to null).forEach { (n, set) ->
+                val sel = if (set == null) weekly else (!weekly && days == set)
+                quick.addView(Oh.pill(ctx, n, sel) {
+                    if (set == null) {
+                        weekly = true
+                        if (days.size != 1) { val keep = Reminder.DAY_ORDER.firstOrNull { it in days } ?: 2; days.clear(); days.add(keep) }
+                    } else { weekly = false; days.clear(); days.addAll(set) }
+                    drawDays()
+                }.apply {
                     textSize = 12f; setPadding(Oh.dp(ctx, 4), 0, Oh.dp(ctx, 4), 0); maxLines = 1
                 }, Oh.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             }
@@ -117,7 +128,7 @@ object OhReminderUi {
         drawDays()
         v.addView(dayRow, Oh.lp())
         v.addView(quick, Oh.lp())
-        v.addView(Oh.label(ctx, "Vill du väga dig en gång i veckan? Välj bara den dagen.", 12f))
+        v.addView(Oh.label(ctx, "1 gång/vecka: tryck sedan på den veckodag du vill ha.", 12f))
 
         v.addView(Oh.label(ctx, "Avisera", 13f, Oh.text(ctx), Oh.medium))
         val leadRow = Oh.hbox(ctx, 4)
